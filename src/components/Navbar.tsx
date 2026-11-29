@@ -74,8 +74,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemo }) => {
             <div
               className={`w-7 h-7 rounded flex items-center justify-center transition-colors duration-300 ${
                 isBlue
-                  ? 'bg-white text-fleet-blue'
-                  : 'bg-fleet-blue text-white'
+                  ? 'bg-white text-[#6C3BFF]'
+                  : 'bg-[#6C3BFF] text-white'
               }`}
             >
               <Activity className="w-4 h-4 animate-pulse" />
@@ -90,7 +90,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemo }) => {
               </span>
               <span
                 className={`inline-block w-1.5 h-1.5 rounded-full transition-colors duration-300 ${
-                  isBlue ? 'bg-white' : 'bg-fleet-blue'
+                  isBlue ? 'bg-white' : 'bg-[#6C3BFF]'
                 }`}
               />
             </div>
@@ -139,30 +139,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemo }) => {
               Overview
             </a>
 
-            <div
-              className={`h-4 w-[1px] transition-colors duration-300 ${
-                isDark || isBlue ? 'bg-white/15' : 'bg-black/10'
-              }`}
-            />
-
-            <button
-              onClick={onOpenDemo}
-              className={`text-xs font-medium tracking-wide transition-colors duration-300 ${
-                isDark || isBlue
-                  ? 'text-white/70 hover:text-white'
-                  : 'text-neutral-600 hover:text-fleet-black'
-              }`}
-            >
-              Sign in
-            </button>
-
             {/* Enter FleetForge button */}
             <button
               onClick={onOpenDemo}
-              className={`group flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium tracking-wide transition-all duration-300 shadow-sm ${
+              className={`group flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium tracking-wide transition-all duration-300 shadow-sm cursor-pointer ${
                 isBlue
-                  ? 'bg-white text-fleet-blue hover:bg-neutral-100'
-                  : 'bg-fleet-blue text-white hover:bg-fleet-blue-bright hover:shadow-md hover:shadow-fleet-blue/20'
+                  ? 'bg-white text-[#6C3BFF] hover:bg-neutral-100'
+                  : 'bg-[#6C3BFF] text-white hover:bg-[#5828E8] hover:shadow-md hover:shadow-[#6C3BFF]/25'
               }`}
             >
               <span>Enter FleetForge</span>
@@ -174,9 +157,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemo }) => {
           <div className="flex md:hidden items-center gap-3">
             <button
               onClick={onOpenDemo}
-              className="text-xs px-3 py-1.5 bg-fleet-blue text-white rounded-full font-medium"
+              className="text-xs px-3 py-1.5 bg-[#6C3BFF] text-white rounded-full font-medium"
             >
-              Demo
+              Enter FleetForge
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -235,7 +218,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemo }) => {
                   setMobileMenuOpen(false);
                   onOpenDemo();
                 }}
-                className="w-full py-2.5 text-center text-xs font-semibold rounded-full bg-fleet-blue text-white"
+                className="w-full py-2.5 text-center text-xs font-semibold rounded-full bg-[#6C3BFF] text-white"
               >
                 Enter FleetForge →
               </button>

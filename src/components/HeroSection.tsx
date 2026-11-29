@@ -94,7 +94,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExplore, onOpenDemo 
 
           <button
             onClick={onOpenDemo}
-            className="group w-full sm:w-auto px-8 py-3.5 rounded-full bg-fleet-blue text-white text-sm font-medium tracking-wide hover:bg-fleet-blue-bright transition-all duration-300 shadow-sm hover:shadow-lg hover:shadow-fleet-blue/25 flex items-center justify-center gap-2"
+            className="group w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#6C3BFF] text-white text-sm font-medium tracking-wide hover:bg-[#5828E8] transition-all duration-300 shadow-sm hover:shadow-lg hover:shadow-[#6C3BFF]/25 flex items-center justify-center gap-2 cursor-pointer"
           >
             <span>Enter FleetForge</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

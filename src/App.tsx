@@ -67,51 +67,36 @@ export const App: React.FC = () => {
     }
   };
 
-  return (
-    <div className="relative min-h-screen bg-white text-fleet-black font-sans selection:bg-fleet-blue selection:text-white">
-      
-      {/* Only show view switcher if hash is #landing or in landing mode */}
-      {currentView === 'landing' && (
-        <aside aria-label="View Switcher" className="fixed top-3 sm:top-4 right-3 sm:right-6 z-50 flex items-center gap-1 bg-white/95 backdrop-blur-md border border-neutral-300/80 rounded-full p-1 shadow-lg shadow-black/10 text-[11px] font-mono select-none">
-          <button
-            onClick={() => {
-              setCurrentView('dashboard');
-              window.location.hash = 'dashboard';
-            }}
-            className="px-3 py-1 rounded-full text-neutral-500 hover:text-neutral-900 cursor-pointer"
-          >
-            Live Dashboard
-          </button>
-          <button
-            onClick={() => {
-              setCurrentView('landing');
-              window.location.hash = 'landing';
-            }}
-            className="px-3 py-1 rounded-full bg-[#111113] text-white font-bold shadow-sm cursor-pointer"
-          >
-            Landing Page
-          </button>
-        </aside>
-      )}
+  const enterDashboard = () => {
+    setCurrentView('dashboard');
+    window.location.hash = 'dashboard';
+  };
 
+  return (
+    <div className="relative min-h-screen bg-white text-fleet-black font-sans selection:bg-[#6C3BFF] selection:text-white">
       {currentView === 'dashboard' ? (
         /* ================================================================
            DASHBOARD VIEW (Crystal Clear 1:1 Reference Match)
            ================================================================ */
-        <DashboardPage onBackToLanding={() => setCurrentView('landing')} />
+        <DashboardPage
+          onBackToLanding={() => {
+            setCurrentView('landing');
+            window.location.hash = 'landing';
+          }}
+        />
       ) : (
         /* ================================================================
            MARKETING LANDING VIEW
            ================================================================ */
         <>
           {/* Dynamic Header Navigation */}
-          <Navbar onOpenDemo={() => setCurrentView('dashboard')} />
+          <Navbar onOpenDemo={enterDashboard} />
 
           <main>
             {/* 1. HERO SECTION (Pure White) */}
             <HeroSection 
               onExplore={scrollToCapabilities}
-              onOpenDemo={() => setCurrentView('dashboard')}
+              onOpenDemo={enterDashboard}
             />
 
             {/* 2. CINEMATIC 3D TRUCK JOURNEY */}
