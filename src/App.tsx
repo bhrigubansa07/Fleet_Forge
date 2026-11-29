@@ -16,8 +16,10 @@ import { InteractiveDemoModal } from './components/InteractiveDemoModal';
 import { DashboardPage } from './components/DashboardPage';
 
 export const App: React.FC = () => {
-  // Default directly to Operations Dashboard as requested
-  const [currentView, setCurrentView] = useState<'dashboard' | 'landing'>('dashboard');
+  // Default to Marketing Landing Page first; #dashboard or Enter FleetForge opens Dashboard
+  const [currentView, setCurrentView] = useState<'dashboard' | 'landing'>(() =>
+    typeof window !== 'undefined' && window.location.hash === '#dashboard' ? 'dashboard' : 'landing'
+  );
   const [isDemoModalOpen, setIsDemoModalOpen] = useState<boolean>(false);
 
   // Sync hash routing if user enters #landing or #dashboard
