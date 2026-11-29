@@ -1,4 +1,6 @@
-from typing import Optional
+import asyncio
+import time
+from typing import Dict, Optional, Tuple
 from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -21,6 +23,10 @@ from app.modules.fleet.schemas import (
 )
 
 router = APIRouter(prefix="/fleet", tags=["Fleet Management"])
+
+_FLEET_CACHE_TTL_SECONDS = 5.0
+_fleet_list_cache: Dict[Tuple[int, int, Optional[str]], Tuple[float, PaginatedVehicleResponse]] = {}
+_fleet_list_lock = asyncio.Lock()
 
 
 
@@ -51,8 +57,22 @@ async def list_vehicles(
     status: Optional[VehicleStatus] = Query(None, description="Filter by operational status"),
     service: FleetService = Depends(get_fleet_service),
 ) -> PaginatedVehicleResponse:
-    """Return paginated list of fleet vehicles."""
-    return await service.list_vehicles(limit=limit, offset=offset, status_filter=status)
+    """Return paginated list of fleet vehicles with 5s TTL cache and stampede protection."""
+    cache_key = (limit, offset, status.value if status else None)
+    now = time.monotonic()
+    cached = _fleet_list_cache.get(cache_key)
+    if cached and (now - cached[0]) < _FLEET_CACHE_TTL_SECONDS:
+        return cached[1]
+
+    async with _fleet_list_lock:
+        now = time.monotonic()
+        cached = _fleet_list_cache.get(cache_key)
+        if cached and (now - cached[0]) < _FLEET_CACHE_TTL_SECONDS:
+            return cached[1]
+
+        result = await service.list_vehicles(limit=limit, offset=offset, status_filter=status)
+        _fleet_list_cache[cache_key] = (time.monotonic(), result)
+        return result
 
 
 @router.get(
@@ -110,4 +130,6 @@ async def register_vehicle(
     service: FleetService = Depends(get_fleet_service),
 ) -> VehicleResponse:
     """Register and persist a new vehicle record."""
-    return await service.register_vehicle(data)
+    created = await service.register_vehicle(data)
+    _fleet_list_cache.clear()
+    return created

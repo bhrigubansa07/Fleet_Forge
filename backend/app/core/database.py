@@ -33,8 +33,8 @@ if settings.DATABASE_URL:
         engine = create_async_engine(
             settings.DATABASE_URL,
             echo=False,
-            pool_size=settings.DATABASE_POOL_SIZE,
-            max_overflow=settings.DATABASE_MAX_OVERFLOW,
+            pool_size=min(settings.DATABASE_POOL_SIZE, 5),
+            max_overflow=min(settings.DATABASE_MAX_OVERFLOW, 3),
             pool_timeout=settings.DATABASE_POOL_TIMEOUT,
             pool_pre_ping=settings.DATABASE_POOL_PRE_PING,
             connect_args=connect_args,

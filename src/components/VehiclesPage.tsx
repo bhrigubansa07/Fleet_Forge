@@ -12,6 +12,7 @@ import {
 import { VehicleDetailsPage } from './vehicles/VehicleDetailsPage';
 import {
   fleetforgeApi,
+  getCachedApiResponse,
   LiveAction,
   LiveVehicle,
   subscribeToIncidentUpdates,
@@ -64,43 +65,64 @@ export const VehiclesPage: React.FC<VehiclesPageProps> = ({ onNavigate }) => {
     window.location.hash = `#vehicles/${vehicleId}`;
   };
 
-  const [liveBackendVehicles, setLiveBackendVehicles] = useState<LiveVehicle[]>([]);
-  const [liveActions, setLiveActions] = useState<LiveAction[]>([]);
-  const [fleetTotal, setFleetTotal] = useState<number>(0);
-  const [fuelSummary, setFuelSummary] = useState<Record<string, any> | null>(null);
-  const [tyreSummary, setTyreSummary] = useState<Record<string, any> | null>(null);
-  const [activeIncidentsCount, setActiveIncidentsCount] = useState<number>(0);
-  const [loading, setLoading] = useState<boolean>(true);
+  const initialVehiclesCache = getCachedApiResponse<{ items: LiveVehicle[]; total: number }>('/api/v1/fleet?limit=100');
+  const [liveBackendVehicles, setLiveBackendVehicles] = useState<LiveVehicle[]>(
+    () => initialVehiclesCache?.items ?? []
+  );
+  const [liveActions, setLiveActions] = useState<LiveAction[]>(
+    () => getCachedApiResponse<{ items: LiveAction[] }>('/api/v1/actions?limit=50')?.items ?? []
+  );
+  const [fleetTotal, setFleetTotal] = useState<number>(
+    () => initialVehiclesCache?.total ?? initialVehiclesCache?.items?.length ?? 0
+  );
+  const [fuelSummary, setFuelSummary] = useState<Record<string, any> | null>(
+    () => getCachedApiResponse<Record<string, any>>('/api/v1/fuel/fleet-summary')
+  );
+  const [tyreSummary, setTyreSummary] = useState<Record<string, any> | null>(
+    () => getCachedApiResponse<Record<string, any>>('/api/v1/tyres/fleet-summary')
+  );
+  const [activeIncidentsCount, setActiveIncidentsCount] = useState<number>(
+    () => getCachedApiResponse<{ active_incidents?: number }>('/api/v1/incidents/overview')?.active_incidents ?? 0
+  );
+  const [loading, setLoading] = useState<boolean>(
+    () => (initialVehiclesCache?.items?.length ?? 0) === 0
+  );
   const [error, setError] = useState<string | null>(null);
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
 
   useEffect(() => {
     let mounted = true;
-    const loadVehicles = async () => {
-      const [vehRes, fuelRes, tyreRes, incOv, actRes] = await Promise.all([
-        fleetforgeApi.getFleetVehicles(100),
-        fleetforgeApi.getFuelFleetSummary(),
-        fleetforgeApi.getTyresFleetSummary(),
-        fleetforgeApi.getIncidentsOverview(),
-        fleetforgeApi.getActions(50),
-      ]);
-      if (!mounted) return;
-      if (vehRes?.items) {
-        setLiveBackendVehicles(vehRes.items);
-        setFleetTotal(vehRes.total ?? vehRes.items.length);
-        setError(null);
-        setLastUpdated(new Date().toLocaleTimeString());
-      } else {
-        setError('Unable to load fleet vehicles from backend.');
-      }
-      if (fuelRes) setFuelSummary(fuelRes);
-      if (tyreRes) setTyreSummary(tyreRes);
-      if (incOv) setActiveIncidentsCount(incOv.active_incidents ?? 0);
-      if (actRes?.items) setLiveActions(actRes.items);
-      setLoading(false);
+    const loadVehicles = () => {
+      // Fetch vehicles independently so the 80-vehicle list renders immediately
+      // without waiting on slow fuel/tyre summary aggregations.
+      fleetforgeApi.getFleetVehicles(100).then((vehRes) => {
+        if (!mounted) return;
+        if (vehRes?.items) {
+          setLiveBackendVehicles(vehRes.items);
+          setFleetTotal(vehRes.total ?? vehRes.items.length);
+          setError(null);
+          setLastUpdated(new Date().toLocaleTimeString());
+        } else if (liveBackendVehicles.length === 0) {
+          setError('Unable to load fleet vehicles from backend.');
+        }
+        setLoading(false);
+      });
+
+      fleetforgeApi.getIncidentsOverview().then((incOv) => {
+        if (mounted && incOv) setActiveIncidentsCount(incOv.active_incidents ?? 0);
+      });
+      fleetforgeApi.getActions(50).then((actRes) => {
+        if (mounted && actRes?.items) setLiveActions(actRes.items);
+      });
+      fleetforgeApi.getFuelFleetSummary().then((fuelRes) => {
+        if (mounted && fuelRes) setFuelSummary(fuelRes);
+      });
+      fleetforgeApi.getTyresFleetSummary().then((tyreRes) => {
+        if (mounted && tyreRes) setTyreSummary(tyreRes);
+      });
     };
     loadVehicles();
-    const timer = setInterval(loadVehicles, 3000);
+    const timer = setInterval(loadVehicles, 15000);
     const unsub = subscribeToIncidentUpdates(() => loadVehicles());
     return () => {
       mounted = false;

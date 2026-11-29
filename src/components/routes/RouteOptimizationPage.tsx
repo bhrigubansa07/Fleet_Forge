@@ -63,14 +63,63 @@ interface ShipmentRouteBundle {
   selectedAltIndex: 0 | 1;
 }
 
-// Module-level caches to avoid recalculating routes on re-renders or tab switches
-let cachedTenShipments: Array<{
+// Module-level + sessionStorage caches to avoid reloading/recalculating on tab switches or page reloads
+const SS_SHIPMENTS_KEY = 'ff_route_opt_shipments_v1';
+const SS_BUNDLES_KEY = 'ff_route_opt_bundles_v1';
+
+type CachedShipmentEntry = {
   shipmentId: string;
   vehicle: LiveVehicle;
   route: LivePlannedRoute;
   proposals: LiveRouteProposal[];
-}> = [];
-const bundleCache = new Map<string, ShipmentRouteBundle>();
+};
+
+function readSessionShipments(): CachedShipmentEntry[] {
+  try {
+    const raw = sessionStorage.getItem(SS_SHIPMENTS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeSessionShipments(list: CachedShipmentEntry[]): void {
+  try {
+    sessionStorage.setItem(SS_SHIPMENTS_KEY, JSON.stringify(list));
+  } catch {
+    // ignore quota errors
+  }
+}
+
+function readSessionBundles(): Map<string, ShipmentRouteBundle> {
+  const map = new Map<string, ShipmentRouteBundle>();
+  try {
+    const raw = sessionStorage.getItem(SS_BUNDLES_KEY);
+    if (!raw) return map;
+    const entries = JSON.parse(raw);
+    if (Array.isArray(entries)) {
+      for (const [k, v] of entries) {
+        if (typeof k === 'string' && v) map.set(k, v);
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return map;
+}
+
+function writeSessionBundles(map: Map<string, ShipmentRouteBundle>): void {
+  try {
+    sessionStorage.setItem(SS_BUNDLES_KEY, JSON.stringify(Array.from(map.entries())));
+  } catch {
+    // ignore quota errors
+  }
+}
+
+let cachedTenShipments: CachedShipmentEntry[] = readSessionShipments();
+const bundleCache = readSessionBundles();
 const geocodeStopCache = new Map<string, string>();
 
 function downsampleLatLngs(coords: Array<[number, number]>, maxPoints = 180): [number, number][] {
@@ -318,6 +367,8 @@ export const RouteOptimizationPage: React.FC<RouteOptimizationPageProps> = ({ on
           }
         });
         cachedTenShipments = candidates;
+        writeSessionShipments(candidates);
+        writeSessionBundles(bundleCache);
         setShipmentsList(candidates);
         if (candidates.length > 0) {
           setSelectedShipmentId((prev) => prev || candidates[0].shipmentId);
@@ -466,6 +517,7 @@ export const RouteOptimizationPage: React.FC<RouteOptimizationPageProps> = ({ on
         };
 
         bundleCache.set(selectedShipmentId, bundle);
+        writeSessionBundles(bundleCache);
         if (reqId === activeCalcSeqRef.current) {
           setActiveBundle(bundle);
           setIsCalculatingRoutes(false);
@@ -515,6 +567,7 @@ export const RouteOptimizationPage: React.FC<RouteOptimizationPageProps> = ({ on
           selectedAltIndex: 0,
         };
         bundleCache.set(selectedShipmentId, bundle);
+        writeSessionBundles(bundleCache);
         if (reqId === activeCalcSeqRef.current) {
           setActiveBundle(bundle);
           setIsCalculatingRoutes(false);
