@@ -1,0 +1,700 @@
+[
+  {
+    "timestamp": "2026-11-28T12:47:52.235708+00:00",
+    "status": {
+      "configured": true,
+      "running": true,
+      "bootstrap_servers": "20.219.168.118:9093",
+      "topic": "fleetforge_vehicle_telemetry",
+      "group_id": "fleetforge_backend",
+      "messages_consumed": 0,
+      "messages_ingested": 0,
+      "messages_failed": 0,
+      "last_heartbeat": "2026-11-28T12:47:52.199203+00:00",
+      "last_error": null,
+      "metrics": {
+        "messages_consumed_per_sec": 0.0,
+        "messages_persisted_per_sec": 0.0,
+        "total_messages_consumed": 0,
+        "total_messages_persisted": 0,
+        "total_messages_failed": 0,
+        "batch_count": 0,
+        "last_batch_processing_time_ms": 0.0,
+        "last_db_commit_time_ms": 0.0,
+        "avg_batch_processing_time_ms": 0.0,
+        "end_to_end_telemetry_latency_ms": null,
+        "partition_records_consumed": {},
+        "partition_lag": {}
+      }
+    },
+    "committed_offsets": {
+      "0": 101941,
+      "1": 150679
+    },
+    "end_offsets": {
+      "0": 111410,
+      "1": 167112
+    },
+    "lag": {
+      "0": 9469,
+      "1": 16433
+    },
+    "total_lag": 25902,
+    "db_counts": {
+      "telemetry_events": 15506,
+      "fuel_records": 15505,
+      "tyre_records": 15506,
+      "fuel_theft_alerts": 0,
+      "refuelling_events": 0,
+      "tyre_alerts": 424
+    },
+    "vehicles": [
+      {
+        "id": "FF-104",
+        "speed": 45.0,
+        "lat": 37.7312,
+        "lon": -122.3921,
+        "heading": 180.0,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T12:00:00+00:00"
+      },
+      {
+        "id": "FF-219",
+        "speed": 19.56,
+        "lat": 12.72022,
+        "lon": 74.629314,
+        "heading": 339.18,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T11:16:34.565000+00:00"
+      },
+      {
+        "id": "FF-302",
+        "speed": 0.0,
+        "lat": 17.998847,
+        "lon": 78.001624,
+        "heading": 120.12,
+        "status": "STOPPED",
+        "last_ts": "2026-11-28T11:16:33.567000+00:00"
+      },
+      {
+        "id": "FF-415",
+        "speed": 47.46,
+        "lat": 18.409277,
+        "lon": 74.121149,
+        "heading": 126.87,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T11:28:57.624000+00:00"
+      },
+      {
+        "id": "FF-508",
+        "speed": 32.48,
+        "lat": 28.301413,
+        "lon": 79.836558,
+        "heading": 159.9,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T11:16:33.570000+00:00"
+      }
+    ],
+    "dlq_count": 0
+  },
+  {
+    "timestamp": "2026-11-28T12:48:02.236870+00:00",
+    "status": {
+      "configured": true,
+      "running": true,
+      "bootstrap_servers": "20.219.168.118:9093",
+      "topic": "fleetforge_vehicle_telemetry",
+      "group_id": "fleetforge_backend",
+      "messages_consumed": 100,
+      "messages_ingested": 0,
+      "messages_failed": 0,
+      "last_heartbeat": "2026-11-28T12:47:55.507818+00:00",
+      "last_error": null,
+      "metrics": {
+        "messages_consumed_per_sec": 5.4,
+        "messages_persisted_per_sec": 0.0,
+        "total_messages_consumed": 100,
+        "total_messages_persisted": 0,
+        "total_messages_failed": 0,
+        "batch_count": 0,
+        "last_batch_processing_time_ms": 0.0,
+        "last_db_commit_time_ms": 0.0,
+        "avg_batch_processing_time_ms": 0.0,
+        "end_to_end_telemetry_latency_ms": 4737387.04,
+        "partition_records_consumed": {
+          "fleetforge_vehicle_telemetry-0": 100
+        },
+        "partition_lag": {}
+      }
+    },
+    "committed_offsets": {
+      "0": 101941,
+      "1": 150679
+    },
+    "end_offsets": {
+      "0": 111428,
+      "1": 167142
+    },
+    "lag": {
+      "0": 9487,
+      "1": 16463
+    },
+    "total_lag": 25950,
+    "db_counts": {
+      "telemetry_events": 15506,
+      "fuel_records": 15505,
+      "tyre_records": 15506,
+      "fuel_theft_alerts": 0,
+      "refuelling_events": 0,
+      "tyre_alerts": 424
+    },
+    "vehicles": [
+      {
+        "id": "FF-104",
+        "speed": 45.0,
+        "lat": 37.7312,
+        "lon": -122.3921,
+        "heading": 180.0,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T12:00:00+00:00"
+      },
+      {
+        "id": "FF-219",
+        "speed": 19.56,
+        "lat": 12.72022,
+        "lon": 74.629314,
+        "heading": 339.18,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T11:16:34.565000+00:00"
+      },
+      {
+        "id": "FF-302",
+        "speed": 0.0,
+        "lat": 17.998847,
+        "lon": 78.001624,
+        "heading": 120.12,
+        "status": "STOPPED",
+        "last_ts": "2026-11-28T11:16:33.567000+00:00"
+      },
+      {
+        "id": "FF-415",
+        "speed": 47.46,
+        "lat": 18.409277,
+        "lon": 74.121149,
+        "heading": 126.87,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T11:28:57.624000+00:00"
+      },
+      {
+        "id": "FF-508",
+        "speed": 32.48,
+        "lat": 28.301413,
+        "lon": 79.836558,
+        "heading": 159.9,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T11:16:33.570000+00:00"
+      }
+    ],
+    "dlq_count": 0
+  },
+  {
+    "timestamp": "2026-11-28T12:48:12.237044+00:00",
+    "status": {
+      "configured": true,
+      "running": true,
+      "bootstrap_servers": "20.219.168.118:9093",
+      "topic": "fleetforge_vehicle_telemetry",
+      "group_id": "fleetforge_backend",
+      "messages_consumed": 200,
+      "messages_ingested": 100,
+      "messages_failed": 0,
+      "last_heartbeat": "2026-11-28T12:48:07.177043+00:00",
+      "last_error": null,
+      "metrics": {
+        "messages_consumed_per_sec": 7.02,
+        "messages_persisted_per_sec": 3.51,
+        "total_messages_consumed": 200,
+        "total_messages_persisted": 100,
+        "total_messages_failed": 0,
+        "batch_count": 1,
+        "last_batch_processing_time_ms": 1.96,
+        "last_db_commit_time_ms": 11163.94,
+        "avg_batch_processing_time_ms": 11669.21,
+        "end_to_end_telemetry_latency_ms": 4698550.11,
+        "partition_records_consumed": {
+          "fleetforge_vehicle_telemetry-0": 200
+        },
+        "partition_lag": {}
+      }
+    },
+    "committed_offsets": {
+      "0": 102041,
+      "1": 150679
+    },
+    "end_offsets": {
+      "0": 111448,
+      "1": 167172
+    },
+    "lag": {
+      "0": 9407,
+      "1": 16493
+    },
+    "total_lag": 25900,
+    "db_counts": {
+      "telemetry_events": 15706,
+      "fuel_records": 15705,
+      "tyre_records": 15706,
+      "fuel_theft_alerts": 0,
+      "refuelling_events": 0,
+      "tyre_alerts": 446
+    },
+    "vehicles": [
+      {
+        "id": "FF-104",
+        "speed": 45.0,
+        "lat": 37.7312,
+        "lon": -122.3921,
+        "heading": 180.0,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T12:00:00+00:00"
+      },
+      {
+        "id": "FF-219",
+        "speed": 19.56,
+        "lat": 12.72022,
+        "lon": 74.629314,
+        "heading": 339.18,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T11:16:34.565000+00:00"
+      },
+      {
+        "id": "FF-302",
+        "speed": 0.0,
+        "lat": 17.998847,
+        "lon": 78.001624,
+        "heading": 120.12,
+        "status": "STOPPED",
+        "last_ts": "2026-11-28T11:16:33.567000+00:00"
+      },
+      {
+        "id": "FF-415",
+        "speed": 0.0,
+        "lat": 18.407642,
+        "lon": 74.124325,
+        "heading": 128.66,
+        "status": "STOPPED",
+        "last_ts": "2026-11-28T11:30:37.632000+00:00"
+      },
+      {
+        "id": "FF-508",
+        "speed": 32.48,
+        "lat": 28.301413,
+        "lon": 79.836558,
+        "heading": 159.9,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T11:16:33.570000+00:00"
+      }
+    ],
+    "dlq_count": 0
+  },
+  {
+    "timestamp": "2026-11-28T12:48:22.238274+00:00",
+    "status": {
+      "configured": true,
+      "running": true,
+      "bootstrap_servers": "20.219.168.118:9093",
+      "topic": "fleetforge_vehicle_telemetry",
+      "group_id": "fleetforge_backend",
+      "messages_consumed": 300,
+      "messages_ingested": 200,
+      "messages_failed": 0,
+      "last_heartbeat": "2026-11-28T12:48:12.945335+00:00",
+      "last_error": null,
+      "metrics": {
+        "messages_consumed_per_sec": 7.79,
+        "messages_persisted_per_sec": 5.19,
+        "total_messages_consumed": 300,
+        "total_messages_persisted": 200,
+        "total_messages_failed": 0,
+        "batch_count": 2,
+        "last_batch_processing_time_ms": 2.6,
+        "last_db_commit_time_ms": 5765.15,
+        "avg_batch_processing_time_ms": 8718.75,
+        "end_to_end_telemetry_latency_ms": 4654314.87,
+        "partition_records_consumed": {
+          "fleetforge_vehicle_telemetry-0": 300
+        },
+        "partition_lag": {}
+      }
+    },
+    "committed_offsets": {
+      "0": 102141,
+      "1": 150679
+    },
+    "end_offsets": {
+      "0": 111468,
+      "1": 167202
+    },
+    "lag": {
+      "0": 9327,
+      "1": 16523
+    },
+    "total_lag": 25850,
+    "db_counts": {
+      "telemetry_events": 15806,
+      "fuel_records": 15805,
+      "tyre_records": 15806,
+      "fuel_theft_alerts": 0,
+      "refuelling_events": 0,
+      "tyre_alerts": 446
+    },
+    "vehicles": [
+      {
+        "id": "FF-104",
+        "speed": 45.0,
+        "lat": 37.7312,
+        "lon": -122.3921,
+        "heading": 180.0,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T12:00:00+00:00"
+      },
+      {
+        "id": "FF-219",
+        "speed": 19.56,
+        "lat": 12.72022,
+        "lon": 74.629314,
+        "heading": 339.18,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T11:16:34.565000+00:00"
+      },
+      {
+        "id": "FF-302",
+        "speed": 0.0,
+        "lat": 17.998847,
+        "lon": 78.001624,
+        "heading": 120.12,
+        "status": "STOPPED",
+        "last_ts": "2026-11-28T11:16:33.567000+00:00"
+      },
+      {
+        "id": "FF-415",
+        "speed": 10.54,
+        "lat": 18.40677,
+        "lon": 74.125467,
+        "heading": 129.14,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T11:31:27.632000+00:00"
+      },
+      {
+        "id": "FF-508",
+        "speed": 32.48,
+        "lat": 28.301413,
+        "lon": 79.836558,
+        "heading": 159.9,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T11:16:33.570000+00:00"
+      }
+    ],
+    "dlq_count": 0
+  },
+  {
+    "timestamp": "2026-11-28T12:48:32.239475+00:00",
+    "status": {
+      "configured": true,
+      "running": true,
+      "bootstrap_servers": "20.219.168.118:9093",
+      "topic": "fleetforge_vehicle_telemetry",
+      "group_id": "fleetforge_backend",
+      "messages_consumed": 500,
+      "messages_ingested": 400,
+      "messages_failed": 0,
+      "last_heartbeat": "2026-11-28T12:48:32.000575+00:00",
+      "last_error": null,
+      "metrics": {
+        "messages_consumed_per_sec": 10.31,
+        "messages_persisted_per_sec": 8.25,
+        "total_messages_consumed": 500,
+        "total_messages_persisted": 400,
+        "total_messages_failed": 0,
+        "batch_count": 4,
+        "last_batch_processing_time_ms": 1.97,
+        "last_db_commit_time_ms": 9094.54,
+        "avg_batch_processing_time_ms": 9123.18,
+        "end_to_end_telemetry_latency_ms": 4573365.78,
+        "partition_records_consumed": {
+          "fleetforge_vehicle_telemetry-0": 500
+        },
+        "partition_lag": {}
+      }
+    },
+    "committed_offsets": {
+      "0": 102341,
+      "1": 150679
+    },
+    "end_offsets": {
+      "0": 111488,
+      "1": 167232
+    },
+    "lag": {
+      "0": 9147,
+      "1": 16553
+    },
+    "total_lag": 25700,
+    "db_counts": {
+      "telemetry_events": 15906,
+      "fuel_records": 15905,
+      "tyre_records": 15906,
+      "fuel_theft_alerts": 0,
+      "refuelling_events": 0,
+      "tyre_alerts": 446
+    },
+    "vehicles": [
+      {
+        "id": "FF-104",
+        "speed": 45.0,
+        "lat": 37.7312,
+        "lon": -122.3921,
+        "heading": 180.0,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T12:00:00+00:00"
+      },
+      {
+        "id": "FF-219",
+        "speed": 19.56,
+        "lat": 12.72022,
+        "lon": 74.629314,
+        "heading": 339.18,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T11:16:34.565000+00:00"
+      },
+      {
+        "id": "FF-302",
+        "speed": 0.0,
+        "lat": 17.998847,
+        "lon": 78.001624,
+        "heading": 120.12,
+        "status": "STOPPED",
+        "last_ts": "2026-11-28T11:16:33.567000+00:00"
+      },
+      {
+        "id": "FF-415",
+        "speed": 2.05,
+        "lat": 18.406306,
+        "lon": 74.126022,
+        "heading": 129.39,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T11:32:17.636000+00:00"
+      },
+      {
+        "id": "FF-508",
+        "speed": 32.48,
+        "lat": 28.301413,
+        "lon": 79.836558,
+        "heading": 159.9,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T11:16:33.570000+00:00"
+      }
+    ],
+    "dlq_count": 0
+  },
+  {
+    "timestamp": "2026-11-28T12:48:42.240646+00:00",
+    "status": {
+      "configured": true,
+      "running": true,
+      "bootstrap_servers": "20.219.168.118:9093",
+      "topic": "fleetforge_vehicle_telemetry",
+      "group_id": "fleetforge_backend",
+      "messages_consumed": 600,
+      "messages_ingested": 500,
+      "messages_failed": 0,
+      "last_heartbeat": "2026-11-28T12:48:41.817116+00:00",
+      "last_error": null,
+      "metrics": {
+        "messages_consumed_per_sec": 10.25,
+        "messages_persisted_per_sec": 8.55,
+        "total_messages_consumed": 600,
+        "total_messages_persisted": 500,
+        "total_messages_failed": 0,
+        "batch_count": 5,
+        "last_batch_processing_time_ms": 1.68,
+        "last_db_commit_time_ms": 9814.28,
+        "avg_batch_processing_time_ms": 9261.85,
+        "end_to_end_telemetry_latency_ms": 4533179.23,
+        "partition_records_consumed": {
+          "fleetforge_vehicle_telemetry-0": 600
+        },
+        "partition_lag": {}
+      }
+    },
+    "committed_offsets": {
+      "0": 102441,
+      "1": 150679
+    },
+    "end_offsets": {
+      "0": 111508,
+      "1": 167262
+    },
+    "lag": {
+      "0": 9067,
+      "1": 16583
+    },
+    "total_lag": 25650,
+    "db_counts": {
+      "telemetry_events": 16006,
+      "fuel_records": 16005,
+      "tyre_records": 16006,
+      "fuel_theft_alerts": 0,
+      "refuelling_events": 0,
+      "tyre_alerts": 446
+    },
+    "vehicles": [
+      {
+        "id": "FF-104",
+        "speed": 45.0,
+        "lat": 37.7312,
+        "lon": -122.3921,
+        "heading": 180.0,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T12:00:00+00:00"
+      },
+      {
+        "id": "FF-219",
+        "speed": 19.56,
+        "lat": 12.72022,
+        "lon": 74.629314,
+        "heading": 339.18,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T11:16:34.565000+00:00"
+      },
+      {
+        "id": "FF-302",
+        "speed": 0.0,
+        "lat": 17.998847,
+        "lon": 78.001624,
+        "heading": 120.12,
+        "status": "STOPPED",
+        "last_ts": "2026-11-28T11:16:33.567000+00:00"
+      },
+      {
+        "id": "FF-415",
+        "speed": 0.0,
+        "lat": 18.40592,
+        "lon": 74.126509,
+        "heading": 137.53,
+        "status": "STOPPED",
+        "last_ts": "2026-11-28T11:33:07.640000+00:00"
+      },
+      {
+        "id": "FF-508",
+        "speed": 32.48,
+        "lat": 28.301413,
+        "lon": 79.836558,
+        "heading": 159.9,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T11:16:33.570000+00:00"
+      }
+    ],
+    "dlq_count": 0
+  },
+  {
+    "timestamp": "2026-11-28T12:48:52.241852+00:00",
+    "status": {
+      "configured": true,
+      "running": true,
+      "bootstrap_servers": "20.219.168.118:9093",
+      "topic": "fleetforge_vehicle_telemetry",
+      "group_id": "fleetforge_backend",
+      "messages_consumed": 700,
+      "messages_ingested": 600,
+      "messages_failed": 0,
+      "last_heartbeat": "2026-11-28T12:48:50.860450+00:00",
+      "last_error": null,
+      "metrics": {
+        "messages_consumed_per_sec": 10.22,
+        "messages_persisted_per_sec": 8.76,
+        "total_messages_consumed": 700,
+        "total_messages_persisted": 600,
+        "total_messages_failed": 0,
+        "batch_count": 6,
+        "last_batch_processing_time_ms": 1.43,
+        "last_db_commit_time_ms": 9041.18,
+        "avg_batch_processing_time_ms": 9225.43,
+        "end_to_end_telemetry_latency_ms": 4492218.88,
+        "partition_records_consumed": {
+          "fleetforge_vehicle_telemetry-0": 700
+        },
+        "partition_lag": {}
+      }
+    },
+    "committed_offsets": {
+      "0": 102541,
+      "1": 150679
+    },
+    "end_offsets": {
+      "0": 111528,
+      "1": 167292
+    },
+    "lag": {
+      "0": 8987,
+      "1": 16613
+    },
+    "total_lag": 25600,
+    "db_counts": {
+      "telemetry_events": 16106,
+      "fuel_records": 16105,
+      "tyre_records": 16106,
+      "fuel_theft_alerts": 0,
+      "refuelling_events": 0,
+      "tyre_alerts": 446
+    },
+    "vehicles": [
+      {
+        "id": "FF-104",
+        "speed": 45.0,
+        "lat": 37.7312,
+        "lon": -122.3921,
+        "heading": 180.0,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T12:00:00+00:00"
+      },
+      {
+        "id": "FF-219",
+        "speed": 19.56,
+        "lat": 12.72022,
+        "lon": 74.629314,
+        "heading": 339.18,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T11:16:34.565000+00:00"
+      },
+      {
+        "id": "FF-302",
+        "speed": 0.0,
+        "lat": 17.998847,
+        "lon": 78.001624,
+        "heading": 120.12,
+        "status": "STOPPED",
+        "last_ts": "2026-11-28T11:16:33.567000+00:00"
+      },
+      {
+        "id": "FF-415",
+        "speed": 27.67,
+        "lat": 18.404523,
+        "lon": 74.128382,
+        "heading": 122.34,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T11:33:57.644000+00:00"
+      },
+      {
+        "id": "FF-508",
+        "speed": 32.48,
+        "lat": 28.301413,
+        "lon": 79.836558,
+        "heading": 159.9,
+        "status": "MOVING",
+        "last_ts": "2026-11-28T11:16:33.570000+00:00"
+      }
+    ],
+    "dlq_count": 0
+  }
+]

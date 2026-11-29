@@ -1,0 +1,99 @@
+{
+  "timestamp": "2026-11-28T15:44:50.771740+00:00",
+  "process_info": "bhrigubansal     57436   0.0  0.0 488767360   5376 s014  Ss+   6:12PM   0:07.84 /opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload",
+  "consumer_status": {
+    "configured": true,
+    "running": true,
+    "bootstrap_servers": "20.219.168.118:9093",
+    "topic": "fleetforge_vehicle_telemetry",
+    "group_id": "fleetforge_backend",
+    "messages_consumed": 95,
+    "messages_ingested": 0,
+    "messages_failed": 0,
+    "last_heartbeat": "2026-11-28T15:44:37.999520+00:00",
+    "last_error": null,
+    "batch_config": {
+      "max_batch_size": 500,
+      "timeout_ms": 1000,
+      "min_batch_threshold": 50
+    },
+    "metrics": {
+      "messages_consumed_per_sec": 11.61,
+      "messages_persisted_per_sec": 0.0,
+      "total_messages_consumed": 95,
+      "total_messages_persisted": 0,
+      "total_messages_failed": 0,
+      "batch_count": 0,
+      "last_batch_processing_time_ms": 0.0,
+      "last_db_commit_time_ms": 0.0,
+      "avg_batch_processing_time_ms": 0.0,
+      "end_to_end_telemetry_latency_ms": 18552.24,
+      "partition_records_consumed": {
+        "fleetforge_vehicle_telemetry-0": 38,
+        "fleetforge_vehicle_telemetry-1": 57
+      },
+      "partition_lag": {}
+    }
+  },
+  "kafka_metrics": {
+    "0": {
+      "committed_offset": 132580,
+      "end_offset": 132632,
+      "lag": 52
+    },
+    "1": {
+      "committed_offset": 198870,
+      "end_offset": 198948,
+      "lag": 78
+    }
+  },
+  "database_counts": {
+    "telemetry_events": 94336,
+    "fuel_records": 94335,
+    "tyre_records": 94431,
+    "vehicles": 80
+  },
+  "active_vehicles": [
+    {
+      "vehicle_id": "FF-104",
+      "speed": 21.6,
+      "lat": 12.128494,
+      "lon": 76.210274,
+      "status": "MOVING",
+      "last_ts": "2026-11-28 15:44:37.619000+00:00"
+    },
+    {
+      "vehicle_id": "FF-219",
+      "speed": 12.9,
+      "lat": 12.671381,
+      "lon": 74.629795,
+      "status": "MOVING",
+      "last_ts": "2026-11-28 15:44:37.621000+00:00"
+    },
+    {
+      "vehicle_id": "FF-302",
+      "speed": 2.57,
+      "lat": 17.936978,
+      "lon": 77.993956,
+      "status": "MOVING",
+      "last_ts": "2026-11-28 15:44:37.622000+00:00"
+    },
+    {
+      "vehicle_id": "FF-415",
+      "speed": 8.15,
+      "lat": 18.308888,
+      "lon": 73.956983,
+      "status": "MOVING",
+      "last_ts": "2026-11-28 15:44:37.624000+00:00"
+    },
+    {
+      "vehicle_id": "FF-508",
+      "speed": 0.72,
+      "lat": 28.32975,
+      "lon": 79.999407,
+      "status": "MOVING",
+      "last_ts": "2026-11-28 15:44:37.625000+00:00"
+    }
+  ],
+  "dlq_count": 1
+}

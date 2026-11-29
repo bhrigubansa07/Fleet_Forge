@@ -1,0 +1,891 @@
+{
+  "timestamp": "2026-11-28T19:58:45.407447+00:00",
+  "kafka_topic": "fleetforge_vehicle_telemetry",
+  "consumer_group": "fleetforge_backend",
+  "database": {
+    "total_vehicles_registered": 80,
+    "vehicles_with_telemetry_count": 80,
+    "vehicles_without_telemetry_count": 0,
+    "vehicles_with_telemetry": [
+      "FF-104",
+      "FF-219",
+      "FF-302",
+      "FF-415",
+      "FF-508",
+      "FF-606",
+      "FF-607",
+      "FF-608",
+      "FF-609",
+      "FF-610",
+      "FF-611",
+      "FF-612",
+      "FF-613",
+      "FF-614",
+      "FF-615",
+      "FF-616",
+      "FF-617",
+      "FF-618",
+      "FF-619",
+      "FF-620",
+      "FF-621",
+      "FF-622",
+      "FF-623",
+      "FF-624",
+      "FF-625",
+      "FF-626",
+      "FF-627",
+      "FF-628",
+      "FF-629",
+      "FF-630",
+      "FF-631",
+      "FF-632",
+      "FF-633",
+      "FF-634",
+      "FF-635",
+      "FF-636",
+      "FF-637",
+      "FF-638",
+      "FF-639",
+      "FF-640",
+      "FF-641",
+      "FF-642",
+      "FF-643",
+      "FF-644",
+      "FF-645",
+      "FF-646",
+      "FF-647",
+      "FF-648",
+      "FF-649",
+      "FF-650",
+      "FF-651",
+      "FF-652",
+      "FF-653",
+      "FF-654",
+      "FF-655",
+      "FF-656",
+      "FF-657",
+      "FF-658",
+      "FF-659",
+      "FF-660",
+      "FF-661",
+      "FF-662",
+      "FF-663",
+      "FF-664",
+      "FF-665",
+      "FF-666",
+      "FF-667",
+      "FF-668",
+      "FF-669",
+      "FF-670",
+      "FF-671",
+      "FF-672",
+      "FF-673",
+      "FF-674",
+      "FF-675",
+      "FF-676",
+      "FF-677",
+      "FF-678",
+      "FF-679",
+      "FF-680"
+    ],
+    "vehicles_without_telemetry": [],
+    "total_telemetry_events": 170501,
+    "total_fuel_records": 170500,
+    "total_tyre_records": 170501,
+    "telemetry_per_vehicle": {
+      "FF-104": {
+        "count": 33770,
+        "min_ts": "2026-11-28T10:29:51.373000+00:00",
+        "max_ts": "2026-11-28T19:55:20.175000+00:00"
+      },
+      "FF-219": {
+        "count": 33745,
+        "min_ts": "2026-11-28T10:29:51.375000+00:00",
+        "max_ts": "2026-11-28T19:55:14.175000+00:00"
+      },
+      "FF-302": {
+        "count": 33737,
+        "min_ts": "2026-11-28T10:29:51.376000+00:00",
+        "max_ts": "2026-11-28T19:55:14.177000+00:00"
+      },
+      "FF-415": {
+        "count": 33761,
+        "min_ts": "2026-11-28T10:29:51.377000+00:00",
+        "max_ts": "2026-11-28T19:55:20.178000+00:00"
+      },
+      "FF-508": {
+        "count": 33737,
+        "min_ts": "2026-11-28T10:29:51.379000+00:00",
+        "max_ts": "2026-11-28T19:55:14.179000+00:00"
+      },
+      "FF-606": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.245000+00:00",
+        "max_ts": "2026-11-28T19:55:14.180000+00:00"
+      },
+      "FF-607": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.247000+00:00",
+        "max_ts": "2026-11-28T19:55:14.181000+00:00"
+      },
+      "FF-608": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.250000+00:00",
+        "max_ts": "2026-11-28T19:55:20.182000+00:00"
+      },
+      "FF-609": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.251000+00:00",
+        "max_ts": "2026-11-28T19:55:20.182000+00:00"
+      },
+      "FF-610": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.253000+00:00",
+        "max_ts": "2026-11-28T19:55:14.184000+00:00"
+      },
+      "FF-611": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.255000+00:00",
+        "max_ts": "2026-11-28T19:55:20.184000+00:00"
+      },
+      "FF-612": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.256000+00:00",
+        "max_ts": "2026-11-28T19:55:20.185000+00:00"
+      },
+      "FF-613": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.258000+00:00",
+        "max_ts": "2026-11-28T19:55:14.186000+00:00"
+      },
+      "FF-614": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.259000+00:00",
+        "max_ts": "2026-11-28T19:55:14.188000+00:00"
+      },
+      "FF-615": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.261000+00:00",
+        "max_ts": "2026-11-28T19:55:14.189000+00:00"
+      },
+      "FF-616": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.262000+00:00",
+        "max_ts": "2026-11-28T19:55:20.189000+00:00"
+      },
+      "FF-617": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.263000+00:00",
+        "max_ts": "2026-11-28T19:55:14.191000+00:00"
+      },
+      "FF-618": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.265000+00:00",
+        "max_ts": "2026-11-28T19:55:14.192000+00:00"
+      },
+      "FF-619": {
+        "count": 19,
+        "min_ts": "2026-11-28T19:52:22.266000+00:00",
+        "max_ts": "2026-11-28T19:55:13.193000+00:00"
+      },
+      "FF-620": {
+        "count": 30,
+        "min_ts": "2026-11-28T19:52:22.268000+00:00",
+        "max_ts": "2026-11-28T19:55:20.193000+00:00"
+      },
+      "FF-621": {
+        "count": 30,
+        "min_ts": "2026-11-28T19:52:22.269000+00:00",
+        "max_ts": "2026-11-28T19:55:20.193000+00:00"
+      },
+      "FF-622": {
+        "count": 19,
+        "min_ts": "2026-11-28T19:52:22.270000+00:00",
+        "max_ts": "2026-11-28T19:55:13.196000+00:00"
+      },
+      "FF-623": {
+        "count": 19,
+        "min_ts": "2026-11-28T19:52:22.271000+00:00",
+        "max_ts": "2026-11-28T19:55:13.197000+00:00"
+      },
+      "FF-624": {
+        "count": 19,
+        "min_ts": "2026-11-28T19:52:22.272000+00:00",
+        "max_ts": "2026-11-28T19:55:13.199000+00:00"
+      },
+      "FF-625": {
+        "count": 30,
+        "min_ts": "2026-11-28T19:52:22.274000+00:00",
+        "max_ts": "2026-11-28T19:55:20.197000+00:00"
+      },
+      "FF-626": {
+        "count": 30,
+        "min_ts": "2026-11-28T19:52:22.275000+00:00",
+        "max_ts": "2026-11-28T19:55:20.198000+00:00"
+      },
+      "FF-627": {
+        "count": 19,
+        "min_ts": "2026-11-28T19:52:22.276000+00:00",
+        "max_ts": "2026-11-28T19:55:13.201000+00:00"
+      },
+      "FF-628": {
+        "count": 19,
+        "min_ts": "2026-11-28T19:52:22.277000+00:00",
+        "max_ts": "2026-11-28T19:55:13.202000+00:00"
+      },
+      "FF-629": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.278000+00:00",
+        "max_ts": "2026-11-28T19:55:19.200000+00:00"
+      },
+      "FF-630": {
+        "count": 19,
+        "min_ts": "2026-11-28T19:52:22.280000+00:00",
+        "max_ts": "2026-11-28T19:55:13.204000+00:00"
+      },
+      "FF-631": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.281000+00:00",
+        "max_ts": "2026-11-28T19:55:19.202000+00:00"
+      },
+      "FF-632": {
+        "count": 19,
+        "min_ts": "2026-11-28T19:52:22.282000+00:00",
+        "max_ts": "2026-11-28T19:55:13.206000+00:00"
+      },
+      "FF-633": {
+        "count": 19,
+        "min_ts": "2026-11-28T19:52:22.283000+00:00",
+        "max_ts": "2026-11-28T19:55:13.207000+00:00"
+      },
+      "FF-634": {
+        "count": 19,
+        "min_ts": "2026-11-28T19:52:22.285000+00:00",
+        "max_ts": "2026-11-28T19:55:13.208000+00:00"
+      },
+      "FF-635": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.286000+00:00",
+        "max_ts": "2026-11-28T19:55:19.206000+00:00"
+      },
+      "FF-636": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.287000+00:00",
+        "max_ts": "2026-11-28T19:55:13.210000+00:00"
+      },
+      "FF-637": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.289000+00:00",
+        "max_ts": "2026-11-28T19:55:19.207000+00:00"
+      },
+      "FF-638": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.289000+00:00",
+        "max_ts": "2026-11-28T19:55:13.212000+00:00"
+      },
+      "FF-639": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.291000+00:00",
+        "max_ts": "2026-11-28T19:55:19.209000+00:00"
+      },
+      "FF-640": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.292000+00:00",
+        "max_ts": "2026-11-28T19:55:13.213000+00:00"
+      },
+      "FF-641": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.294000+00:00",
+        "max_ts": "2026-11-28T19:55:19.211000+00:00"
+      },
+      "FF-642": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.300000+00:00",
+        "max_ts": "2026-11-28T19:55:19.211000+00:00"
+      },
+      "FF-643": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.301000+00:00",
+        "max_ts": "2026-11-28T19:55:13.216000+00:00"
+      },
+      "FF-644": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.304000+00:00",
+        "max_ts": "2026-11-28T19:55:13.217000+00:00"
+      },
+      "FF-645": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.305000+00:00",
+        "max_ts": "2026-11-28T19:55:13.218000+00:00"
+      },
+      "FF-646": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.307000+00:00",
+        "max_ts": "2026-11-28T19:55:13.219000+00:00"
+      },
+      "FF-647": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.308000+00:00",
+        "max_ts": "2026-11-28T19:55:13.221000+00:00"
+      },
+      "FF-648": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.309000+00:00",
+        "max_ts": "2026-11-28T19:55:13.222000+00:00"
+      },
+      "FF-649": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.311000+00:00",
+        "max_ts": "2026-11-28T19:55:13.223000+00:00"
+      },
+      "FF-650": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.312000+00:00",
+        "max_ts": "2026-11-28T19:55:19.220000+00:00"
+      },
+      "FF-651": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.313000+00:00",
+        "max_ts": "2026-11-28T19:55:13.226000+00:00"
+      },
+      "FF-652": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.315000+00:00",
+        "max_ts": "2026-11-28T19:55:13.227000+00:00"
+      },
+      "FF-653": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.316000+00:00",
+        "max_ts": "2026-11-28T19:55:13.228000+00:00"
+      },
+      "FF-654": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.317000+00:00",
+        "max_ts": "2026-11-28T19:55:19.225000+00:00"
+      },
+      "FF-655": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.318000+00:00",
+        "max_ts": "2026-11-28T19:55:19.225000+00:00"
+      },
+      "FF-656": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.319000+00:00",
+        "max_ts": "2026-11-28T19:55:19.226000+00:00"
+      },
+      "FF-657": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.320000+00:00",
+        "max_ts": "2026-11-28T19:55:19.227000+00:00"
+      },
+      "FF-658": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.321000+00:00",
+        "max_ts": "2026-11-28T19:55:19.227000+00:00"
+      },
+      "FF-659": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.322000+00:00",
+        "max_ts": "2026-11-28T19:55:13.234000+00:00"
+      },
+      "FF-660": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.324000+00:00",
+        "max_ts": "2026-11-28T19:55:19.229000+00:00"
+      },
+      "FF-661": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.325000+00:00",
+        "max_ts": "2026-11-28T19:55:19.230000+00:00"
+      },
+      "FF-662": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.326000+00:00",
+        "max_ts": "2026-11-28T19:55:13.236000+00:00"
+      },
+      "FF-663": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.327000+00:00",
+        "max_ts": "2026-11-28T19:55:13.237000+00:00"
+      },
+      "FF-664": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.329000+00:00",
+        "max_ts": "2026-11-28T19:55:13.239000+00:00"
+      },
+      "FF-665": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.331000+00:00",
+        "max_ts": "2026-11-28T19:55:13.240000+00:00"
+      },
+      "FF-666": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.332000+00:00",
+        "max_ts": "2026-11-28T19:55:13.241000+00:00"
+      },
+      "FF-667": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.334000+00:00",
+        "max_ts": "2026-11-28T19:55:19.237000+00:00"
+      },
+      "FF-668": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.335000+00:00",
+        "max_ts": "2026-11-28T19:55:13.243000+00:00"
+      },
+      "FF-669": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.336000+00:00",
+        "max_ts": "2026-11-28T19:55:13.245000+00:00"
+      },
+      "FF-670": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.338000+00:00",
+        "max_ts": "2026-11-28T19:55:13.246000+00:00"
+      },
+      "FF-671": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.339000+00:00",
+        "max_ts": "2026-11-28T19:55:19.241000+00:00"
+      },
+      "FF-672": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.340000+00:00",
+        "max_ts": "2026-11-28T19:55:13.247000+00:00"
+      },
+      "FF-673": {
+        "count": 20,
+        "min_ts": "2026-11-28T19:52:22.342000+00:00",
+        "max_ts": "2026-11-28T19:55:13.249000+00:00"
+      },
+      "FF-674": {
+        "count": 19,
+        "min_ts": "2026-11-28T19:52:22.343000+00:00",
+        "max_ts": "2026-11-28T19:55:13.250000+00:00"
+      },
+      "FF-675": {
+        "count": 19,
+        "min_ts": "2026-11-28T19:52:22.344000+00:00",
+        "max_ts": "2026-11-28T19:55:13.251000+00:00"
+      },
+      "FF-676": {
+        "count": 19,
+        "min_ts": "2026-11-28T19:52:22.346000+00:00",
+        "max_ts": "2026-11-28T19:55:13.252000+00:00"
+      },
+      "FF-677": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.347000+00:00",
+        "max_ts": "2026-11-28T19:55:19.247000+00:00"
+      },
+      "FF-678": {
+        "count": 19,
+        "min_ts": "2026-11-28T19:52:22.348000+00:00",
+        "max_ts": "2026-11-28T19:55:13.254000+00:00"
+      },
+      "FF-679": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.349000+00:00",
+        "max_ts": "2026-11-28T19:55:19.249000+00:00"
+      },
+      "FF-680": {
+        "count": 29,
+        "min_ts": "2026-11-28T19:52:22.350000+00:00",
+        "max_ts": "2026-11-28T19:55:19.249000+00:00"
+      }
+    },
+    "duplicates_detected": 0,
+    "active_pg_connections": 0
+  },
+  "dlq": {
+    "count": 1,
+    "entries": [
+      {
+        "dlq_id": "fleetforge_vehicle_telemetry:0:100",
+        "vehicle_id": null,
+        "source": "condense-kafka",
+        "error_reason": "UTF-8/JSON decode failed: Expecting value: line 1 column 1 (char 0)",
+        "received_at": "2026-11-28T15:28:00.206082+00:00",
+        "metadata": {},
+        "raw_payload": "b'CORRUPT'"
+      }
+    ]
+  },
+  "kafka": {
+    "p0_end": 174599,
+    "p0_committed": 167507,
+    "p0_lag": 7092,
+    "p1_end": 262876,
+    "p1_committed": 251656,
+    "p1_lag": 11220,
+    "total_lag": 18312,
+    "producer_rate_p0_eps": 30.78,
+    "producer_rate_p1_eps": 48.65,
+    "total_producer_eps": 79.43,
+    "distinct_assets_in_stream": [
+      "TRUCK_001",
+      "TRUCK_004",
+      "TRUCK_008",
+      "TRUCK_009",
+      "TRUCK_011",
+      "TRUCK_012",
+      "TRUCK_016",
+      "TRUCK_020",
+      "TRUCK_021",
+      "TRUCK_025",
+      "TRUCK_026",
+      "TRUCK_029",
+      "TRUCK_031",
+      "TRUCK_035",
+      "TRUCK_037",
+      "TRUCK_039",
+      "TRUCK_041",
+      "TRUCK_042",
+      "TRUCK_050",
+      "TRUCK_054",
+      "TRUCK_055",
+      "TRUCK_056",
+      "TRUCK_057",
+      "TRUCK_058",
+      "TRUCK_060",
+      "TRUCK_061",
+      "TRUCK_067",
+      "TRUCK_071",
+      "TRUCK_077",
+      "TRUCK_079",
+      "TRUCK_080"
+    ],
+    "distinct_assets_count": 31,
+    "partition_0_assets": [
+      "TRUCK_001",
+      "TRUCK_004",
+      "TRUCK_008",
+      "TRUCK_009",
+      "TRUCK_011",
+      "TRUCK_012",
+      "TRUCK_016",
+      "TRUCK_020",
+      "TRUCK_021",
+      "TRUCK_025",
+      "TRUCK_026",
+      "TRUCK_029",
+      "TRUCK_031",
+      "TRUCK_035",
+      "TRUCK_037",
+      "TRUCK_039",
+      "TRUCK_041",
+      "TRUCK_042",
+      "TRUCK_050",
+      "TRUCK_054",
+      "TRUCK_055",
+      "TRUCK_056",
+      "TRUCK_057",
+      "TRUCK_058",
+      "TRUCK_060",
+      "TRUCK_061",
+      "TRUCK_067",
+      "TRUCK_071",
+      "TRUCK_077",
+      "TRUCK_079",
+      "TRUCK_080"
+    ],
+    "partition_1_assets": [],
+    "distinct_keys": [
+      "TRUCK_001",
+      "TRUCK_004",
+      "TRUCK_008",
+      "TRUCK_009",
+      "TRUCK_011",
+      "TRUCK_012",
+      "TRUCK_016",
+      "TRUCK_020",
+      "TRUCK_021",
+      "TRUCK_025",
+      "TRUCK_026",
+      "TRUCK_029",
+      "TRUCK_031",
+      "TRUCK_035",
+      "TRUCK_037",
+      "TRUCK_039",
+      "TRUCK_041",
+      "TRUCK_042",
+      "TRUCK_050",
+      "TRUCK_054",
+      "TRUCK_055",
+      "TRUCK_056",
+      "TRUCK_057",
+      "TRUCK_058",
+      "TRUCK_060",
+      "TRUCK_061",
+      "TRUCK_067",
+      "TRUCK_071",
+      "TRUCK_077",
+      "TRUCK_079",
+      "TRUCK_080"
+    ],
+    "keys_match_asset_ids": true,
+    "mapping_failures_count": 0,
+    "latest_stream_timestamp": "2026-11-28T19:58:52.259Z",
+    "sample_records": [
+      {
+        "partition": 0,
+        "offset": 174499,
+        "key": "TRUCK_060",
+        "asset_id": "TRUCK_060",
+        "mapped_vehicle_id": "FF-660",
+        "timestamp": "2026-11-28T19:58:49.244Z",
+        "speed": 12.69,
+        "gps": {
+          "latitude": 14.888894,
+          "longitude": 78.737184,
+          "accuracy_m": 4.08
+        },
+        "fuel": 41.88,
+        "tyre_front": 98.53
+      },
+      {
+        "partition": 0,
+        "offset": 174500,
+        "key": "TRUCK_061",
+        "asset_id": "TRUCK_061",
+        "mapped_vehicle_id": "FF-661",
+        "timestamp": "2026-11-28T19:58:49.244Z",
+        "speed": 0,
+        "gps": {
+          "latitude": 14.937031,
+          "longitude": 78.789283,
+          "accuracy_m": 4.94
+        },
+        "fuel": 41.88,
+        "tyre_front": 100.77
+      },
+      {
+        "partition": 0,
+        "offset": 174501,
+        "key": "TRUCK_067",
+        "asset_id": "TRUCK_067",
+        "mapped_vehicle_id": "FF-667",
+        "timestamp": "2026-11-28T19:58:49.250Z",
+        "speed": 27.58,
+        "gps": {
+          "latitude": 15.227534,
+          "longitude": 79.091792,
+          "accuracy_m": 3.5
+        },
+        "fuel": 41.85,
+        "tyre_front": 96.85
+      },
+      {
+        "partition": 0,
+        "offset": 174502,
+        "key": "TRUCK_071",
+        "asset_id": "TRUCK_071",
+        "mapped_vehicle_id": "FF-671",
+        "timestamp": "2026-11-28T19:58:49.253Z",
+        "speed": 9.31,
+        "gps": {
+          "latitude": 15.434423,
+          "longitude": 79.291534,
+          "accuracy_m": 4.57
+        },
+        "fuel": 41.86,
+        "tyre_front": 95.73
+      },
+      {
+        "partition": 0,
+        "offset": 174503,
+        "key": "TRUCK_077",
+        "asset_id": "TRUCK_077",
+        "mapped_vehicle_id": "FF-677",
+        "timestamp": "2026-11-28T19:58:49.259Z",
+        "speed": 10.37,
+        "gps": {
+          "latitude": 15.735748,
+          "longitude": 79.594233,
+          "accuracy_m": 3.66
+        },
+        "fuel": 41.86,
+        "tyre_front": 100.79
+      },
+      {
+        "partition": 0,
+        "offset": 174504,
+        "key": "TRUCK_079",
+        "asset_id": "TRUCK_079",
+        "mapped_vehicle_id": "FF-679",
+        "timestamp": "2026-11-28T19:58:49.261Z",
+        "speed": 17.86,
+        "gps": {
+          "latitude": 15.833777,
+          "longitude": 79.694107,
+          "accuracy_m": 3.92
+        },
+        "fuel": 41.85,
+        "tyre_front": 98.63
+      },
+      {
+        "partition": 0,
+        "offset": 174505,
+        "key": "TRUCK_080",
+        "asset_id": "TRUCK_080",
+        "mapped_vehicle_id": "FF-680",
+        "timestamp": "2026-11-28T19:58:49.261Z",
+        "speed": 7.55,
+        "gps": {
+          "latitude": 15.882082,
+          "longitude": 79.745992,
+          "accuracy_m": 3.81
+        },
+        "fuel": 41.85,
+        "tyre_front": 97.29
+      },
+      {
+        "partition": 0,
+        "offset": 174506,
+        "key": "TRUCK_001",
+        "asset_id": "TRUCK_001",
+        "mapped_vehicle_id": "FF-104",
+        "timestamp": "2026-11-28T19:58:50.193Z",
+        "speed": 0,
+        "gps": {
+          "latitude": 11.885186,
+          "longitude": 75.743546,
+          "accuracy_m": 2.2
+        },
+        "fuel": 41.86,
+        "tyre_front": 97.18
+      },
+      {
+        "partition": 0,
+        "offset": 174507,
+        "key": "TRUCK_004",
+        "asset_id": "TRUCK_004",
+        "mapped_vehicle_id": "FF-415",
+        "timestamp": "2026-11-28T19:58:50.196Z",
+        "speed": 3.48,
+        "gps": {
+          "latitude": 18.525596,
+          "longitude": 73.862843,
+          "accuracy_m": 3.64
+        },
+        "fuel": 41.87,
+        "tyre_front": 98.26
+      },
+      {
+        "partition": 0,
+        "offset": 174508,
+        "key": "TRUCK_008",
+        "asset_id": "TRUCK_008",
+        "mapped_vehicle_id": "FF-608",
+        "timestamp": "2026-11-28T19:58:50.199Z",
+        "speed": 9.76,
+        "gps": {
+          "latitude": 12.267583,
+          "longitude": 76.159283,
+          "accuracy_m": 2.33
+        },
+        "fuel": 41.82,
+        "tyre_front": 96.45
+      }
+    ]
+  },
+  "consumer_api_status": {
+    "configured": true,
+    "running": true,
+    "concurrency": 2,
+    "active_workers": 2,
+    "bootstrap_servers": "20.219.168.118:9093",
+    "topic": "fleetforge_vehicle_telemetry",
+    "group_id": "fleetforge_backend",
+    "messages_consumed": 2000,
+    "messages_ingested": 0,
+    "messages_failed": 0,
+    "last_heartbeat": "2026-11-28T19:59:01.755183+00:00",
+    "last_error": "worker-0: CommitFailedError: ('Commit cannot be completed since the group has already\\n            rebalanced and assigned the partitions to another member.\\n            This means that the time between subsequent calls to poll()\\n            was longer than the configured max_poll_interval_ms, which\\n            typically implies that the poll loop is spending too much\\n            time message processing. You can address this either by\\n            increasing the rebalance timeout with max_poll_interval_ms,\\n            or by reducing the maximum size of batches returned in poll()\\n            with max_poll_records.\\n            ', 'Commit cannot be completed since the group has already rebalanced and may have assigned the partitions to another member'); worker-1: CommitFailedError: ('Commit cannot be completed since the group has already\\n            rebalanced and assigned the partitions to another member.\\n            This means that the time between subsequent calls to poll()\\n            was longer than the configured max_poll_interval_ms, which\\n            typically implies that the poll loop is spending too much\\n            time message processing. You can address this either by\\n            increasing the rebalance timeout with max_poll_interval_ms,\\n            or by reducing the maximum size of batches returned in poll()\\n            with max_poll_records.\\n            ', 'Commit cannot be completed since the group has already rebalanced and may have assigned the partitions to another member')",
+    "batch_config": {
+      "max_batch_size": 500,
+      "timeout_ms": 1000,
+      "min_batch_threshold": 50
+    },
+    "metrics": {
+      "messages_consumed_per_sec": 62.3,
+      "messages_persisted_per_sec": 0.0,
+      "total_messages_consumed": 2000,
+      "total_messages_persisted": 0,
+      "total_messages_failed": 0,
+      "partition_records_consumed": {
+        "fleetforge_vehicle_telemetry-0": 1000,
+        "fleetforge_vehicle_telemetry-1": 1000
+      },
+      "partition_lag": {}
+    },
+    "workers": {
+      "worker-0": {
+        "worker_id": "worker-0",
+        "running": true,
+        "assigned_partitions": [
+          0
+        ],
+        "messages_consumed": 1000,
+        "messages_ingested": 0,
+        "messages_failed": 0,
+        "last_heartbeat": "2026-11-28T19:59:01.755183+00:00",
+        "last_error": "CommitFailedError: ('Commit cannot be completed since the group has already\\n            rebalanced and assigned the partitions to another member.\\n            This means that the time between subsequent calls to poll()\\n            was longer than the configured max_poll_interval_ms, which\\n            typically implies that the poll loop is spending too much\\n            time message processing. You can address this either by\\n            increasing the rebalance timeout with max_poll_interval_ms,\\n            or by reducing the maximum size of batches returned in poll()\\n            with max_poll_records.\\n            ', 'Commit cannot be completed since the group has already rebalanced and may have assigned the partitions to another member')",
+        "batch_config": {
+          "max_batch_size": 500,
+          "timeout_ms": 1000,
+          "min_batch_threshold": 50
+        },
+        "metrics": {
+          "messages_consumed_per_sec": 31.15,
+          "messages_persisted_per_sec": 0.0,
+          "total_messages_consumed": 1000,
+          "total_messages_persisted": 0,
+          "total_messages_failed": 0,
+          "batch_count": 0,
+          "last_batch_processing_time_ms": 0.0,
+          "last_db_commit_time_ms": 0.0,
+          "avg_batch_processing_time_ms": 0.0,
+          "end_to_end_telemetry_latency_ms": 238463.14,
+          "partition_records_consumed": {
+            "fleetforge_vehicle_telemetry-0": 1000
+          },
+          "partition_lag": {}
+        }
+      },
+      "worker-1": {
+        "worker_id": "worker-1",
+        "running": true,
+        "assigned_partitions": [
+          1
+        ],
+        "messages_consumed": 1000,
+        "messages_ingested": 0,
+        "messages_failed": 0,
+        "last_heartbeat": "2026-11-28T19:59:00.972427+00:00",
+        "last_error": "CommitFailedError: ('Commit cannot be completed since the group has already\\n            rebalanced and assigned the partitions to another member.\\n            This means that the time between subsequent calls to poll()\\n            was longer than the configured max_poll_interval_ms, which\\n            typically implies that the poll loop is spending too much\\n            time message processing. You can address this either by\\n            increasing the rebalance timeout with max_poll_interval_ms,\\n            or by reducing the maximum size of batches returned in poll()\\n            with max_poll_records.\\n            ', 'Commit cannot be completed since the group has already rebalanced and may have assigned the partitions to another member')",
+        "batch_config": {
+          "max_batch_size": 500,
+          "timeout_ms": 1000,
+          "min_batch_threshold": 50
+        },
+        "metrics": {
+          "messages_consumed_per_sec": 31.15,
+          "messages_persisted_per_sec": 0.0,
+          "total_messages_consumed": 1000,
+          "total_messages_persisted": 0,
+          "total_messages_failed": 0,
+          "batch_count": 0,
+          "last_batch_processing_time_ms": 0.0,
+          "last_db_commit_time_ms": 0.0,
+          "avg_batch_processing_time_ms": 0.0,
+          "end_to_end_telemetry_latency_ms": 237585.45,
+          "partition_records_consumed": {
+            "fleetforge_vehicle_telemetry-1": 1000
+          },
+          "partition_lag": {}
+        }
+      }
+    }
+  }
+}

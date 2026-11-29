@@ -1,0 +1,449 @@
+{
+  "assessment": "WARNING",
+  "group_summary": {
+    "error": "'tuple' object has no attribute 'group'"
+  },
+  "window_duration_seconds": 68.755467,
+  "snapshots": {
+    "snapshot_1": {
+      "timestamp": "2026-11-28T13:30:20.992068+00:00",
+      "kafka": {
+        "p0": {
+          "committed": 116448,
+          "end": 116506,
+          "lag": 58
+        },
+        "p1": {
+          "committed": 170442,
+          "end": 174756,
+          "lag": 4314
+        },
+        "total_lag": 4372,
+        "total_end_offset": 291262,
+        "total_committed_offset": 286890
+      },
+      "db": {
+        "telemetry_events": 49776,
+        "fuel_records": 49775,
+        "tyre_records": 49776
+      },
+      "vehicles": [
+        {
+          "vehicle_id": "FF-104",
+          "make": "Ford",
+          "model": "E-Transit",
+          "current_speed": 0.0,
+          "latitude": 12.07367,
+          "longitude": 76.123973,
+          "heading": 353.54,
+          "status": "STOPPED",
+          "last_telemetry_timestamp": "2026-11-28T13:29:52.063000+00:00",
+          "updated_at": "2026-11-28T13:29:52.063000+00:00"
+        },
+        {
+          "vehicle_id": "FF-219",
+          "make": "Volvo",
+          "model": "VNL 860",
+          "current_speed": 0.0,
+          "latitude": 12.75642,
+          "longitude": 74.625976,
+          "heading": 38.69,
+          "status": "STOPPED",
+          "last_telemetry_timestamp": "2026-11-28T13:06:21.979000+00:00",
+          "updated_at": "2026-11-28T13:06:21.979000+00:00"
+        },
+        {
+          "vehicle_id": "FF-302",
+          "make": "Mercedes-Benz",
+          "model": "Sprinter",
+          "current_speed": 2.78,
+          "latitude": 17.989335,
+          "longitude": 78.15735,
+          "heading": 156.98,
+          "status": "MOVING",
+          "last_telemetry_timestamp": "2026-11-28T13:06:21.980000+00:00",
+          "updated_at": "2026-11-28T13:06:21.980000+00:00"
+        },
+        {
+          "vehicle_id": "FF-415",
+          "make": "Kenworth",
+          "model": "T680",
+          "current_speed": 0.0,
+          "latitude": 18.296392,
+          "longitude": 74.007858,
+          "heading": 258.97,
+          "status": "STOPPED",
+          "last_telemetry_timestamp": "2026-11-28T13:29:52.067000+00:00",
+          "updated_at": "2026-11-28T13:29:52.067000+00:00"
+        },
+        {
+          "vehicle_id": "FF-508",
+          "make": "Freightliner",
+          "model": "Cascadia",
+          "current_speed": 11.15,
+          "latitude": 28.342906,
+          "longitude": 79.768961,
+          "heading": 275.08,
+          "status": "MOVING",
+          "last_telemetry_timestamp": "2026-11-28T13:06:21.982000+00:00",
+          "updated_at": "2026-11-28T13:06:21.982000+00:00"
+        }
+      ],
+      "dlq_count": 0,
+      "api_status": {
+        "configured": true,
+        "running": true,
+        "bootstrap_servers": "20.219.168.118:9093",
+        "topic": "fleetforge_vehicle_telemetry",
+        "group_id": "fleetforge_backend",
+        "messages_consumed": 54,
+        "messages_ingested": 0,
+        "messages_failed": 0,
+        "last_heartbeat": "2026-11-28T13:30:19.605053+00:00",
+        "last_error": null,
+        "metrics": {
+          "messages_consumed_per_sec": 4.37,
+          "messages_persisted_per_sec": 0.0,
+          "total_messages_consumed": 54,
+          "total_messages_persisted": 0,
+          "total_messages_failed": 0,
+          "batch_count": 0,
+          "last_batch_processing_time_ms": 0.0,
+          "last_db_commit_time_ms": 0.0,
+          "avg_batch_processing_time_ms": 0.0,
+          "end_to_end_telemetry_latency_ms": 27923.73,
+          "partition_records_consumed": {
+            "fleetforge_vehicle_telemetry-0": 54
+          },
+          "partition_lag": {}
+        }
+      }
+    },
+    "snapshot_2": {
+      "timestamp": "2026-11-28T13:30:57.437571+00:00",
+      "kafka": {
+        "p0": {
+          "committed": 116544,
+          "end": 116578,
+          "lag": 34
+        },
+        "p1": {
+          "committed": 170700,
+          "end": 174867,
+          "lag": 4167
+        },
+        "total_lag": 4201,
+        "total_end_offset": 291445,
+        "total_committed_offset": 287244
+      },
+      "db": {
+        "telemetry_events": 50130,
+        "fuel_records": 50129,
+        "tyre_records": 50130
+      },
+      "vehicles": [
+        {
+          "vehicle_id": "FF-104",
+          "make": "Ford",
+          "model": "E-Transit",
+          "current_speed": 0.0,
+          "latitude": 12.073865,
+          "longitude": 76.123949,
+          "heading": 345.85,
+          "status": "STOPPED",
+          "last_telemetry_timestamp": "2026-11-28T13:30:40.065000+00:00",
+          "updated_at": "2026-11-28T13:30:40.065000+00:00"
+        },
+        {
+          "vehicle_id": "FF-219",
+          "make": "Volvo",
+          "model": "VNL 860",
+          "current_speed": 1.77,
+          "latitude": 12.758635,
+          "longitude": 74.62795,
+          "heading": 35.66,
+          "status": "MOVING",
+          "last_telemetry_timestamp": "2026-11-28T13:07:47.981000+00:00",
+          "updated_at": "2026-11-28T13:07:47.981000+00:00"
+        },
+        {
+          "vehicle_id": "FF-302",
+          "make": "Mercedes-Benz",
+          "model": "Sprinter",
+          "current_speed": 7.79,
+          "latitude": 17.987588,
+          "longitude": 78.15859,
+          "heading": 136.98,
+          "status": "MOVING",
+          "last_telemetry_timestamp": "2026-11-28T13:07:47.982000+00:00",
+          "updated_at": "2026-11-28T13:07:47.982000+00:00"
+        },
+        {
+          "vehicle_id": "FF-415",
+          "make": "Kenworth",
+          "model": "T680",
+          "current_speed": 3.57,
+          "latitude": 18.296256,
+          "longitude": 74.007402,
+          "heading": 253.99,
+          "status": "MOVING",
+          "last_telemetry_timestamp": "2026-11-28T13:30:40.069000+00:00",
+          "updated_at": "2026-11-28T13:30:40.069000+00:00"
+        },
+        {
+          "vehicle_id": "FF-508",
+          "make": "Freightliner",
+          "model": "Cascadia",
+          "current_speed": 3.03,
+          "latitude": 28.343228,
+          "longitude": 79.766562,
+          "heading": 289.0,
+          "status": "MOVING",
+          "last_telemetry_timestamp": "2026-11-28T13:07:47.985000+00:00",
+          "updated_at": "2026-11-28T13:07:47.985000+00:00"
+        }
+      ],
+      "dlq_count": 0,
+      "api_status": {
+        "configured": true,
+        "running": true,
+        "bootstrap_servers": "20.219.168.118:9093",
+        "topic": "fleetforge_vehicle_telemetry",
+        "group_id": "fleetforge_backend",
+        "messages_consumed": 454,
+        "messages_ingested": 354,
+        "messages_failed": 0,
+        "last_heartbeat": "2026-11-28T13:30:55.354903+00:00",
+        "last_error": null,
+        "metrics": {
+          "messages_consumed_per_sec": 10.17,
+          "messages_persisted_per_sec": 7.93,
+          "total_messages_consumed": 454,
+          "total_messages_persisted": 354,
+          "total_messages_failed": 0,
+          "batch_count": 4,
+          "last_batch_processing_time_ms": 1.9,
+          "last_db_commit_time_ms": 6642.64,
+          "avg_batch_processing_time_ms": 8937.44,
+          "end_to_end_telemetry_latency_ms": 1386376.31,
+          "partition_records_consumed": {
+            "fleetforge_vehicle_telemetry-0": 112,
+            "fleetforge_vehicle_telemetry-1": 342
+          },
+          "partition_lag": {}
+        }
+      }
+    },
+    "snapshot_3": {
+      "timestamp": "2026-11-28T13:31:29.747535+00:00",
+      "kafka": {
+        "p0": {
+          "committed": 116612,
+          "end": 116642,
+          "lag": 30
+        },
+        "p1": {
+          "committed": 171132,
+          "end": 174963,
+          "lag": 3831
+        },
+        "total_lag": 3861,
+        "total_end_offset": 291605,
+        "total_committed_offset": 287744
+      },
+      "db": {
+        "telemetry_events": 50630,
+        "fuel_records": 50629,
+        "tyre_records": 50630
+      },
+      "vehicles": [
+        {
+          "vehicle_id": "FF-104",
+          "make": "Ford",
+          "model": "E-Transit",
+          "current_speed": 3.76,
+          "latitude": 12.073944,
+          "longitude": 76.123919,
+          "heading": 332.24,
+          "status": "MOVING",
+          "last_telemetry_timestamp": "2026-11-28T13:31:14.068000+00:00",
+          "updated_at": "2026-11-28T13:31:14.068000+00:00"
+        },
+        {
+          "vehicle_id": "FF-219",
+          "make": "Volvo",
+          "model": "VNL 860",
+          "current_speed": 9.31,
+          "latitude": 12.760424,
+          "longitude": 74.629169,
+          "heading": 22.09,
+          "status": "MOVING",
+          "last_telemetry_timestamp": "2026-11-28T13:10:11.989000+00:00",
+          "updated_at": "2026-11-28T13:10:11.989000+00:00"
+        },
+        {
+          "vehicle_id": "FF-302",
+          "make": "Mercedes-Benz",
+          "model": "Sprinter",
+          "current_speed": 0.0,
+          "latitude": 17.985227,
+          "longitude": 78.159516,
+          "heading": 160.63,
+          "status": "STOPPED",
+          "last_telemetry_timestamp": "2026-11-28T13:10:11.990000+00:00",
+          "updated_at": "2026-11-28T13:10:11.990000+00:00"
+        },
+        {
+          "vehicle_id": "FF-415",
+          "make": "Kenworth",
+          "model": "T680",
+          "current_speed": 10.75,
+          "latitude": 18.296028,
+          "longitude": 74.006497,
+          "heading": 258.49,
+          "status": "MOVING",
+          "last_telemetry_timestamp": "2026-11-28T13:31:14.072000+00:00",
+          "updated_at": "2026-11-28T13:31:14.072000+00:00"
+        },
+        {
+          "vehicle_id": "FF-508",
+          "make": "Freightliner",
+          "model": "Cascadia",
+          "current_speed": 1.03,
+          "latitude": 28.343791,
+          "longitude": 79.764726,
+          "heading": 323.46,
+          "status": "MOVING",
+          "last_telemetry_timestamp": "2026-11-28T13:10:11.993000+00:00",
+          "updated_at": "2026-11-28T13:10:11.993000+00:00"
+        }
+      ],
+      "dlq_count": 0,
+      "api_status": {
+        "configured": true,
+        "running": true,
+        "bootstrap_servers": "20.219.168.118:9093",
+        "topic": "fleetforge_vehicle_telemetry",
+        "group_id": "fleetforge_backend",
+        "messages_consumed": 954,
+        "messages_ingested": 854,
+        "messages_failed": 0,
+        "last_heartbeat": "2026-11-28T13:31:28.970157+00:00",
+        "last_error": null,
+        "metrics": {
+          "messages_consumed_per_sec": 12.42,
+          "messages_persisted_per_sec": 11.12,
+          "total_messages_consumed": 954,
+          "total_messages_persisted": 854,
+          "total_messages_failed": 0,
+          "batch_count": 9,
+          "last_batch_processing_time_ms": 1.61,
+          "last_db_commit_time_ms": 7149.26,
+          "avg_batch_processing_time_ms": 7707.19,
+          "end_to_end_telemetry_latency_ms": 1275982.19,
+          "partition_records_consumed": {
+            "fleetforge_vehicle_telemetry-0": 178,
+            "fleetforge_vehicle_telemetry-1": 776
+          },
+          "partition_lag": {}
+        }
+      }
+    }
+  },
+  "lag_analysis": {
+    "start_lag": 4372,
+    "middle_lag": 4201,
+    "end_lag": 3861,
+    "net_lag_reduction": 511,
+    "partition_0_lag_change": "58 -> 30 (28 reduced)",
+    "partition_1_lag_change": "4314 -> 3831 (483 reduced)"
+  },
+  "throughput_analysis": {
+    "producer_rate_eps": 4.99,
+    "ingestion_rate_eps": 12.42,
+    "persistence_rate_eps": 12.42,
+    "net_drainage_rate_eps": 7.43
+  },
+  "estimated_time_to_zero_lag": {
+    "current_remaining_lag": 3861,
+    "estimated_seconds": 519.7,
+    "estimated_minutes": 8.7
+  },
+  "vehicle_synchronization": [
+    {
+      "vehicle_id": "FF-104",
+      "make": "Ford",
+      "model": "E-Transit",
+      "speed": 3.76,
+      "latitude": 12.073944,
+      "longitude": 76.123919,
+      "heading": 332.24,
+      "vehicle_status": "MOVING",
+      "last_telemetry_timestamp": "2026-11-28T13:31:14.068000+00:00",
+      "seconds_behind_wall_clock": 17.8,
+      "sync_category": "SYNCHRONIZED (Real-Time)"
+    },
+    {
+      "vehicle_id": "FF-219",
+      "make": "Volvo",
+      "model": "VNL 860",
+      "speed": 9.31,
+      "latitude": 12.760424,
+      "longitude": 74.629169,
+      "heading": 22.09,
+      "vehicle_status": "MOVING",
+      "last_telemetry_timestamp": "2026-11-28T13:10:11.989000+00:00",
+      "seconds_behind_wall_clock": 1279.9,
+      "sync_category": "REPLAYING (Historical Catch-Up)"
+    },
+    {
+      "vehicle_id": "FF-302",
+      "make": "Mercedes-Benz",
+      "model": "Sprinter",
+      "speed": 0.0,
+      "latitude": 17.985227,
+      "longitude": 78.159516,
+      "heading": 160.63,
+      "vehicle_status": "STOPPED",
+      "last_telemetry_timestamp": "2026-11-28T13:10:11.990000+00:00",
+      "seconds_behind_wall_clock": 1279.9,
+      "sync_category": "REPLAYING (Historical Catch-Up)"
+    },
+    {
+      "vehicle_id": "FF-415",
+      "make": "Kenworth",
+      "model": "T680",
+      "speed": 10.75,
+      "latitude": 18.296028,
+      "longitude": 74.006497,
+      "heading": 258.49,
+      "vehicle_status": "MOVING",
+      "last_telemetry_timestamp": "2026-11-28T13:31:14.072000+00:00",
+      "seconds_behind_wall_clock": 17.8,
+      "sync_category": "SYNCHRONIZED (Real-Time)"
+    },
+    {
+      "vehicle_id": "FF-508",
+      "make": "Freightliner",
+      "model": "Cascadia",
+      "speed": 1.03,
+      "latitude": 28.343791,
+      "longitude": 79.764726,
+      "heading": 323.46,
+      "vehicle_status": "MOVING",
+      "last_telemetry_timestamp": "2026-11-28T13:10:11.993000+00:00",
+      "seconds_behind_wall_clock": 1279.9,
+      "sync_category": "REPLAYING (Historical Catch-Up)"
+    }
+  ],
+  "health_checks": {
+    "consumer_running": true,
+    "consumer_configured": true,
+    "consumer_last_error": null,
+    "consumer_messages_failed": 0,
+    "dlq_entries_count": 0,
+    "errors_detected": [
+      "Unexpected member count: None"
+    ]
+  }
+}

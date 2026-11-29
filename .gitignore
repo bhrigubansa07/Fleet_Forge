@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+ENV/
+env/
+
+# Build outputs
+dist/
+dist-ssr/
+build/
+*.tsbuildinfo
+
+# Python cache & test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment & secrets (never commit live credentials)
+.env
+.env.*
+!.env.example
+*.env
+*.backup*
+
+# Logs & archives
+*.log
+*.tar.gz
+*.zip
+
+# Oversized raw video (>100MB GitHub limit; 1080p MP4 is tracked instead)
+public/animation_video.mov
+
+# OS & Editor files
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

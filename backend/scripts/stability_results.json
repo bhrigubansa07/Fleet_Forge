@@ -1,0 +1,1208 @@
+{
+  "baseline": {
+    "timestamp": "2026-11-28T15:44:50.771740+00:00",
+    "process_info": "bhrigubansal     57436   0.0  0.0 488767360   5376 s014  Ss+   6:12PM   0:07.84 /opt/homebrew/Cellar/python@3.14/3.14.2/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload",
+    "consumer_status": {
+      "configured": true,
+      "running": true,
+      "bootstrap_servers": "20.219.168.118:9093",
+      "topic": "fleetforge_vehicle_telemetry",
+      "group_id": "fleetforge_backend",
+      "messages_consumed": 95,
+      "messages_ingested": 0,
+      "messages_failed": 0,
+      "last_heartbeat": "2026-11-28T15:44:37.999520+00:00",
+      "last_error": null,
+      "batch_config": {
+        "max_batch_size": 500,
+        "timeout_ms": 1000,
+        "min_batch_threshold": 50
+      },
+      "metrics": {
+        "messages_consumed_per_sec": 11.61,
+        "messages_persisted_per_sec": 0.0,
+        "total_messages_consumed": 95,
+        "total_messages_persisted": 0,
+        "total_messages_failed": 0,
+        "batch_count": 0,
+        "last_batch_processing_time_ms": 0.0,
+        "last_db_commit_time_ms": 0.0,
+        "avg_batch_processing_time_ms": 0.0,
+        "end_to_end_telemetry_latency_ms": 18552.24,
+        "partition_records_consumed": {
+          "fleetforge_vehicle_telemetry-0": 38,
+          "fleetforge_vehicle_telemetry-1": 57
+        },
+        "partition_lag": {}
+      }
+    },
+    "kafka_metrics": {
+      "0": {
+        "committed_offset": 132580,
+        "end_offset": 132632,
+        "lag": 52
+      },
+      "1": {
+        "committed_offset": 198870,
+        "end_offset": 198948,
+        "lag": 78
+      }
+    },
+    "database_counts": {
+      "telemetry_events": 94336,
+      "fuel_records": 94335,
+      "tyre_records": 94431,
+      "vehicles": 80
+    },
+    "active_vehicles": [
+      {
+        "vehicle_id": "FF-104",
+        "speed": 21.6,
+        "lat": 12.128494,
+        "lon": 76.210274,
+        "status": "MOVING",
+        "last_ts": "2026-11-28 15:44:37.619000+00:00"
+      },
+      {
+        "vehicle_id": "FF-219",
+        "speed": 12.9,
+        "lat": 12.671381,
+        "lon": 74.629795,
+        "status": "MOVING",
+        "last_ts": "2026-11-28 15:44:37.621000+00:00"
+      },
+      {
+        "vehicle_id": "FF-302",
+        "speed": 2.57,
+        "lat": 17.936978,
+        "lon": 77.993956,
+        "status": "MOVING",
+        "last_ts": "2026-11-28 15:44:37.622000+00:00"
+      },
+      {
+        "vehicle_id": "FF-415",
+        "speed": 8.15,
+        "lat": 18.308888,
+        "lon": 73.956983,
+        "status": "MOVING",
+        "last_ts": "2026-11-28 15:44:37.624000+00:00"
+      },
+      {
+        "vehicle_id": "FF-508",
+        "speed": 0.72,
+        "lat": 28.32975,
+        "lon": 79.999407,
+        "status": "MOVING",
+        "last_ts": "2026-11-28 15:44:37.625000+00:00"
+      }
+    ],
+    "dlq_count": 1
+  },
+  "first_sample": {
+    "interval": 1,
+    "elapsed_seconds": 10.0,
+    "timestamp": "2026-11-28T15:51:34.177654+00:00",
+    "api_status": {
+      "running": true,
+      "concurrency": 2,
+      "active_workers": 2,
+      "messages_consumed": 254,
+      "messages_ingested": 236,
+      "messages_failed": 0,
+      "last_error": null
+    },
+    "worker_0": {
+      "running": true,
+      "assigned": [
+        0
+      ],
+      "consumed": 98,
+      "persisted": 92,
+      "batch_count": 11,
+      "avg_batch_time_ms": 3785.55,
+      "consumed_rate": 2.19
+    },
+    "worker_1": {
+      "running": true,
+      "assigned": [
+        1
+      ],
+      "consumed": 156,
+      "persisted": 144,
+      "batch_count": 9,
+      "avg_batch_time_ms": 4824.34,
+      "consumed_rate": 3.48
+    },
+    "kafka": {
+      "0": {
+        "committed": 133434,
+        "end": 133458,
+        "lag": 24
+      },
+      "1": {
+        "committed": 200148,
+        "end": 200190,
+        "lag": 42
+      }
+    },
+    "db_counts": {
+      "telemetry_events": 96486,
+      "fuel_records": 96485,
+      "tyre_records": 96486
+    },
+    "dlq_count": 1,
+    "vehicle_states": {
+      "FF-104": {
+        "speed": 0.0,
+        "lat": 12.140072,
+        "lon": 76.222379,
+        "status": "STOPPED",
+        "ts": "2026-11-28 15:51:28.652000+00:00"
+      },
+      "FF-219": {
+        "speed": 21.61,
+        "lat": 12.672708,
+        "lon": 74.63746,
+        "status": "MOVING",
+        "ts": "2026-11-28 15:51:28.654000+00:00"
+      },
+      "FF-302": {
+        "speed": 4.65,
+        "lat": 17.931538,
+        "lon": 77.989774,
+        "status": "MOVING",
+        "ts": "2026-11-28 15:51:28.655000+00:00"
+      },
+      "FF-415": {
+        "speed": 0.0,
+        "lat": 18.30468,
+        "lon": 73.953947,
+        "status": "STOPPED",
+        "ts": "2026-11-28 15:51:28.656000+00:00"
+      },
+      "FF-508": {
+        "speed": 7.23,
+        "lat": 28.329005,
+        "lon": 80.005321,
+        "status": "MOVING",
+        "ts": "2026-11-28 15:51:28.657000+00:00"
+      }
+    }
+  },
+  "last_sample": {
+    "interval": 10,
+    "elapsed_seconds": 548.3,
+    "timestamp": "2026-11-28T16:00:34.181698+00:00",
+    "api_status": {
+      "running": true,
+      "concurrency": 2,
+      "active_workers": 2,
+      "messages_consumed": 1790,
+      "messages_ingested": 1667,
+      "messages_failed": 0,
+      "last_error": "worker-0: CommitFailedError: ('Commit cannot be completed since the group has already\\n            rebalanced and assigned the partitions to another member.\\n            This means that the time between subsequent calls to poll()\\n            was longer than the configured max_poll_interval_ms, which\\n            typically implies that the poll loop is spending too much\\n            time message processing. You can address this either by\\n            increasing the rebalance timeout with max_poll_interval_ms,\\n            or by reducing the maximum size of batches returned in poll()\\n            with max_poll_records.\\n            ', 'Commit cannot be completed since the group has already rebalanced and may have assigned the partitions to another member'); worker-1: CommitFailedError: ('Commit cannot be completed since the group has already\\n            rebalanced and assigned the partitions to another member.\\n            This means that the time between subsequent calls to poll()\\n            was longer than the configured max_poll_interval_ms, which\\n            typically implies that the poll loop is spending too much\\n            time message processing. You can address this either by\\n            increasing the rebalance timeout with max_poll_interval_ms,\\n            or by reducing the maximum size of batches returned in poll()\\n            with max_poll_records.\\n            ', 'Commit cannot be completed since the group has already rebalanced and may have assigned the partitions to another member')"
+    },
+    "worker_0": {
+      "running": true,
+      "assigned": [
+        0
+      ],
+      "consumed": 710,
+      "persisted": 668,
+      "batch_count": 76,
+      "avg_batch_time_ms": 4007.19,
+      "consumed_rate": 2.14
+    },
+    "worker_1": {
+      "running": true,
+      "assigned": [
+        1
+      ],
+      "consumed": 1080,
+      "persisted": 999,
+      "batch_count": 71,
+      "avg_batch_time_ms": 4182.8,
+      "consumed_rate": 3.25
+    },
+    "kafka": {
+      "0": {
+        "committed": 134502,
+        "end": 134540,
+        "lag": 38
+      },
+      "1": {
+        "committed": 201765,
+        "end": 201810,
+        "lag": 45
+      }
+    },
+    "db_counts": {
+      "telemetry_events": 99167,
+      "fuel_records": 99184,
+      "tyre_records": 99185
+    },
+    "dlq_count": 1,
+    "vehicle_states": {
+      "FF-104": {
+        "speed": 7.67,
+        "lat": 12.14641,
+        "lon": 76.229305,
+        "status": "MOVING",
+        "ts": "2026-11-28 16:00:26.688000+00:00"
+      },
+      "FF-219": {
+        "speed": 27.92,
+        "lat": 12.673442,
+        "lon": 74.649954,
+        "status": "MOVING",
+        "ts": "2026-11-28 16:00:29.691000+00:00"
+      },
+      "FF-302": {
+        "speed": 0.0,
+        "lat": 17.906966,
+        "lon": 77.983119,
+        "status": "STOPPED",
+        "ts": "2026-11-28 16:00:29.693000+00:00"
+      },
+      "FF-415": {
+        "speed": 0.0,
+        "lat": 18.299514,
+        "lon": 73.951917,
+        "status": "STOPPED",
+        "ts": "2026-11-28 16:00:26.692000+00:00"
+      },
+      "FF-508": {
+        "speed": 2.74,
+        "lat": 28.324954,
+        "lon": 80.026963,
+        "status": "MOVING",
+        "ts": "2026-11-28 16:00:29.695000+00:00"
+      }
+    }
+  },
+  "metrics_summary": {
+    "total_duration_sec": 538.3,
+    "consumed_delta": 1536,
+    "persisted_delta": 1431,
+    "measured_throughput_eps": 2.66,
+    "db_telem_delta": 2681,
+    "db_fuel_delta": 2699,
+    "db_tyre_delta": 2699,
+    "final_p0_lag": 38,
+    "final_p1_lag": 45,
+    "total_failed": 0,
+    "dlq_count": 1
+  },
+  "samples": [
+    {
+      "interval": 1,
+      "elapsed_seconds": 10.0,
+      "timestamp": "2026-11-28T15:51:34.177654+00:00",
+      "api_status": {
+        "running": true,
+        "concurrency": 2,
+        "active_workers": 2,
+        "messages_consumed": 254,
+        "messages_ingested": 236,
+        "messages_failed": 0,
+        "last_error": null
+      },
+      "worker_0": {
+        "running": true,
+        "assigned": [
+          0
+        ],
+        "consumed": 98,
+        "persisted": 92,
+        "batch_count": 11,
+        "avg_batch_time_ms": 3785.55,
+        "consumed_rate": 2.19
+      },
+      "worker_1": {
+        "running": true,
+        "assigned": [
+          1
+        ],
+        "consumed": 156,
+        "persisted": 144,
+        "batch_count": 9,
+        "avg_batch_time_ms": 4824.34,
+        "consumed_rate": 3.48
+      },
+      "kafka": {
+        "0": {
+          "committed": 133434,
+          "end": 133458,
+          "lag": 24
+        },
+        "1": {
+          "committed": 200148,
+          "end": 200190,
+          "lag": 42
+        }
+      },
+      "db_counts": {
+        "telemetry_events": 96486,
+        "fuel_records": 96485,
+        "tyre_records": 96486
+      },
+      "dlq_count": 1,
+      "vehicle_states": {
+        "FF-104": {
+          "speed": 0.0,
+          "lat": 12.140072,
+          "lon": 76.222379,
+          "status": "STOPPED",
+          "ts": "2026-11-28 15:51:28.652000+00:00"
+        },
+        "FF-219": {
+          "speed": 21.61,
+          "lat": 12.672708,
+          "lon": 74.63746,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:51:28.654000+00:00"
+        },
+        "FF-302": {
+          "speed": 4.65,
+          "lat": 17.931538,
+          "lon": 77.989774,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:51:28.655000+00:00"
+        },
+        "FF-415": {
+          "speed": 0.0,
+          "lat": 18.30468,
+          "lon": 73.953947,
+          "status": "STOPPED",
+          "ts": "2026-11-28 15:51:28.656000+00:00"
+        },
+        "FF-508": {
+          "speed": 7.23,
+          "lat": 28.329005,
+          "lon": 80.005321,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:51:28.657000+00:00"
+        }
+      }
+    },
+    {
+      "interval": 2,
+      "elapsed_seconds": 66.5,
+      "timestamp": "2026-11-28T15:52:34.179958+00:00",
+      "api_status": {
+        "running": true,
+        "concurrency": 2,
+        "active_workers": 2,
+        "messages_consumed": 559,
+        "messages_ingested": 517,
+        "messages_failed": 0,
+        "last_error": "worker-0: CommitFailedError: ('Commit cannot be completed since the group has already\\n            rebalanced and assigned the partitions to another member.\\n            This means that the time between subsequent calls to poll()\\n            was longer than the configured max_poll_interval_ms, which\\n            typically implies that the poll loop is spending too much\\n            time message processing. You can address this either by\\n            increasing the rebalance timeout with max_poll_interval_ms,\\n            or by reducing the maximum size of batches returned in poll()\\n            with max_poll_records.\\n            ', 'Commit cannot be completed since the group has already rebalanced and may have assigned the partitions to another member'); worker-1: CommitFailedError: ('Commit cannot be completed since the group has already\\n            rebalanced and assigned the partitions to another member.\\n            This means that the time between subsequent calls to poll()\\n            was longer than the configured max_poll_interval_ms, which\\n            typically implies that the poll loop is spending too much\\n            time message processing. You can address this either by\\n            increasing the rebalance timeout with max_poll_interval_ms,\\n            or by reducing the maximum size of batches returned in poll()\\n            with max_poll_records.\\n            ', 'Commit cannot be completed since the group has already rebalanced and may have assigned the partitions to another member')"
+      },
+      "worker_0": {
+        "running": true,
+        "assigned": [
+          0
+        ],
+        "consumed": 220,
+        "persisted": 208,
+        "batch_count": 25,
+        "avg_batch_time_ms": 3771.64,
+        "consumed_rate": 2.1
+      },
+      "worker_1": {
+        "running": true,
+        "assigned": [
+          1
+        ],
+        "consumed": 339,
+        "persisted": 309,
+        "batch_count": 21,
+        "avg_batch_time_ms": 4441.67,
+        "consumed_rate": 3.23
+      },
+      "kafka": {
+        "0": {
+          "committed": 133550,
+          "end": 133578,
+          "lag": 28
+        },
+        "1": {
+          "committed": 200331,
+          "end": 200370,
+          "lag": 39
+        }
+      },
+      "db_counts": {
+        "telemetry_events": 96785,
+        "fuel_records": 96784,
+        "tyre_records": 96785
+      },
+      "dlq_count": 1,
+      "vehicle_states": {
+        "FF-104": {
+          "speed": 2.29,
+          "lat": 12.140548,
+          "lon": 76.223613,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:52:26.657000+00:00"
+        },
+        "FF-219": {
+          "speed": 1.81,
+          "lat": 12.673534,
+          "lon": 74.638369,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:52:29.661000+00:00"
+        },
+        "FF-302": {
+          "speed": 0.2,
+          "lat": 17.931103,
+          "lon": 77.989417,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:52:29.662000+00:00"
+        },
+        "FF-415": {
+          "speed": 4.26,
+          "lat": 18.30445,
+          "lon": 73.953888,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:52:26.661000+00:00"
+        },
+        "FF-508": {
+          "speed": 3.8,
+          "lat": 28.32811,
+          "lon": 80.007568,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:52:29.665000+00:00"
+        }
+      }
+    },
+    {
+      "interval": 3,
+      "elapsed_seconds": 126.1,
+      "timestamp": "2026-11-28T15:53:34.179778+00:00",
+      "api_status": {
+        "running": true,
+        "concurrency": 2,
+        "active_workers": 2,
+        "messages_consumed": 892,
+        "messages_ingested": 838,
+        "messages_failed": 0,
+        "last_error": "worker-0: CommitFailedError: ('Commit cannot be completed since the group has already\\n            rebalanced and assigned the partitions to another member.\\n            This means that the time between subsequent calls to poll()\\n            was longer than the configured max_poll_interval_ms, which\\n            typically implies that the poll loop is spending too much\\n            time message processing. You can address this either by\\n            increasing the rebalance timeout with max_poll_interval_ms,\\n            or by reducing the maximum size of batches returned in poll()\\n            with max_poll_records.\\n            ', 'Commit cannot be completed since the group has already rebalanced and may have assigned the partitions to another member'); worker-1: CommitFailedError: ('Commit cannot be completed since the group has already\\n            rebalanced and assigned the partitions to another member.\\n            This means that the time between subsequent calls to poll()\\n            was longer than the configured max_poll_interval_ms, which\\n            typically implies that the poll loop is spending too much\\n            time message processing. You can address this either by\\n            increasing the rebalance timeout with max_poll_interval_ms,\\n            or by reducing the maximum size of batches returned in poll()\\n            with max_poll_records.\\n            ', 'Commit cannot be completed since the group has already rebalanced and may have assigned the partitions to another member')"
+      },
+      "worker_0": {
+        "running": true,
+        "assigned": [
+          0
+        ],
+        "consumed": 352,
+        "persisted": 334,
+        "batch_count": 41,
+        "avg_batch_time_ms": 3642.79,
+        "consumed_rate": 2.14
+      },
+      "worker_1": {
+        "running": true,
+        "assigned": [
+          1
+        ],
+        "consumed": 540,
+        "persisted": 504,
+        "batch_count": 34,
+        "avg_batch_time_ms": 4383.87,
+        "consumed_rate": 3.28
+      },
+      "kafka": {
+        "0": {
+          "committed": 133676,
+          "end": 133698,
+          "lag": 22
+        },
+        "1": {
+          "committed": 200508,
+          "end": 200547,
+          "lag": 39
+        }
+      },
+      "db_counts": {
+        "telemetry_events": 97088,
+        "fuel_records": 97087,
+        "tyre_records": 97088
+      },
+      "dlq_count": 1,
+      "vehicle_states": {
+        "FF-104": {
+          "speed": 0.0,
+          "lat": 12.140691,
+          "lon": 76.224134,
+          "status": "STOPPED",
+          "ts": "2026-11-28 15:53:29.661000+00:00"
+        },
+        "FF-219": {
+          "speed": 4.29,
+          "lat": 12.674248,
+          "lon": 74.639448,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:53:28.662000+00:00"
+        },
+        "FF-302": {
+          "speed": 10.63,
+          "lat": 17.930789,
+          "lon": 77.989225,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:53:28.663000+00:00"
+        },
+        "FF-415": {
+          "speed": 18.04,
+          "lat": 18.30366,
+          "lon": 73.953362,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:53:29.665000+00:00"
+        },
+        "FF-508": {
+          "speed": 10.41,
+          "lat": 28.328022,
+          "lon": 80.008641,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:53:28.666000+00:00"
+        }
+      }
+    },
+    {
+      "interval": 4,
+      "elapsed_seconds": 186.9,
+      "timestamp": "2026-11-28T15:54:34.180532+00:00",
+      "api_status": {
+        "running": true,
+        "concurrency": 2,
+        "active_workers": 2,
+        "messages_consumed": 1211,
+        "messages_ingested": 1134,
+        "messages_failed": 0,
+        "last_error": "worker-0: CommitFailedError: ('Commit cannot be completed since the group has already\\n            rebalanced and assigned the partitions to another member.\\n            This means that the time between subsequent calls to poll()\\n            was longer than the configured max_poll_interval_ms, which\\n            typically implies that the poll loop is spending too much\\n            time message processing. You can address this either by\\n            increasing the rebalance timeout with max_poll_interval_ms,\\n            or by reducing the maximum size of batches returned in poll()\\n            with max_poll_records.\\n            ', 'Commit cannot be completed since the group has already rebalanced and may have assigned the partitions to another member'); worker-1: CommitFailedError: ('Commit cannot be completed since the group has already\\n            rebalanced and assigned the partitions to another member.\\n            This means that the time between subsequent calls to poll()\\n            was longer than the configured max_poll_interval_ms, which\\n            typically implies that the poll loop is spending too much\\n            time message processing. You can address this either by\\n            increasing the rebalance timeout with max_poll_interval_ms,\\n            or by reducing the maximum size of batches returned in poll()\\n            with max_poll_records.\\n            ', 'Commit cannot be completed since the group has already rebalanced and may have assigned the partitions to another member')"
+      },
+      "worker_0": {
+        "running": true,
+        "assigned": [
+          0
+        ],
+        "consumed": 476,
+        "persisted": 450,
+        "batch_count": 55,
+        "avg_batch_time_ms": 3646.16,
+        "consumed_rate": 2.12
+      },
+      "worker_1": {
+        "running": true,
+        "assigned": [
+          1
+        ],
+        "consumed": 735,
+        "persisted": 684,
+        "batch_count": 47,
+        "avg_batch_time_ms": 4309.98,
+        "consumed_rate": 3.27
+      },
+      "kafka": {
+        "0": {
+          "committed": 133792,
+          "end": 133818,
+          "lag": 26
+        },
+        "1": {
+          "committed": 200688,
+          "end": 200727,
+          "lag": 39
+        }
+      },
+      "db_counts": {
+        "telemetry_events": 97389,
+        "fuel_records": 97388,
+        "tyre_records": 97389
+      },
+      "dlq_count": 1,
+      "vehicle_states": {
+        "FF-104": {
+          "speed": 10.27,
+          "lat": 12.140986,
+          "lon": 76.224551,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:54:28.666000+00:00"
+        },
+        "FF-219": {
+          "speed": 2.33,
+          "lat": 12.674314,
+          "lon": 74.640016,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:54:29.669000+00:00"
+        },
+        "FF-302": {
+          "speed": 28.18,
+          "lat": 17.928086,
+          "lon": 77.987818,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:54:29.670000+00:00"
+        },
+        "FF-415": {
+          "speed": 0.06,
+          "lat": 18.303037,
+          "lon": 73.952905,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:54:28.670000+00:00"
+        },
+        "FF-508": {
+          "speed": 2.34,
+          "lat": 28.327988,
+          "lon": 80.009209,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:54:29.673000+00:00"
+        }
+      }
+    },
+    {
+      "interval": 5,
+      "elapsed_seconds": 247.1,
+      "timestamp": "2026-11-28T15:55:34.180037+00:00",
+      "api_status": {
+        "running": true,
+        "concurrency": 2,
+        "active_workers": 2,
+        "messages_consumed": 202,
+        "messages_ingested": 167,
+        "messages_failed": 0,
+        "last_error": null
+      },
+      "worker_0": {
+        "running": true,
+        "assigned": [
+          0
+        ],
+        "consumed": 88,
+        "persisted": 74,
+        "batch_count": 5,
+        "avg_batch_time_ms": 6435.14,
+        "consumed_rate": 2.7
+      },
+      "worker_1": {
+        "running": true,
+        "assigned": [
+          1
+        ],
+        "consumed": 114,
+        "persisted": 93,
+        "batch_count": 4,
+        "avg_batch_time_ms": 6600.63,
+        "consumed_rate": 3.5
+      },
+      "kafka": {
+        "0": {
+          "committed": 133908,
+          "end": 133938,
+          "lag": 30
+        },
+        "1": {
+          "committed": 200844,
+          "end": 200907,
+          "lag": 63
+        }
+      },
+      "db_counts": {
+        "telemetry_events": 97673,
+        "fuel_records": 97672,
+        "tyre_records": 97673
+      },
+      "dlq_count": 1,
+      "vehicle_states": {
+        "FF-104": {
+          "speed": 1.61,
+          "lat": 12.141611,
+          "lon": 76.225654,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:55:29.672000+00:00"
+        },
+        "FF-219": {
+          "speed": 1.38,
+          "lat": 12.674176,
+          "lon": 74.641552,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:55:23.673000+00:00"
+        },
+        "FF-302": {
+          "speed": 55.91,
+          "lat": 17.923013,
+          "lon": 77.985969,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:55:23.675000+00:00"
+        },
+        "FF-415": {
+          "speed": 5.14,
+          "lat": 18.302204,
+          "lon": 73.952386,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:55:29.676000+00:00"
+        },
+        "FF-508": {
+          "speed": 5.5,
+          "lat": 28.327929,
+          "lon": 80.009718,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:55:23.677000+00:00"
+        }
+      }
+    },
+    {
+      "interval": 6,
+      "elapsed_seconds": 306.7,
+      "timestamp": "2026-11-28T15:56:34.180113+00:00",
+      "api_status": {
+        "running": true,
+        "concurrency": 2,
+        "active_workers": 2,
+        "messages_consumed": 538,
+        "messages_ingested": 494,
+        "messages_failed": 0,
+        "last_error": "worker-1: CommitFailedError: ('Commit cannot be completed since the group has already\\n            rebalanced and assigned the partitions to another member.\\n            This means that the time between subsequent calls to poll()\\n            was longer than the configured max_poll_interval_ms, which\\n            typically implies that the poll loop is spending too much\\n            time message processing. You can address this either by\\n            increasing the rebalance timeout with max_poll_interval_ms,\\n            or by reducing the maximum size of batches returned in poll()\\n            with max_poll_records.\\n            ', 'Commit cannot be completed since the group has already rebalanced and may have assigned the partitions to another member')"
+      },
+      "worker_0": {
+        "running": true,
+        "assigned": [
+          0
+        ],
+        "consumed": 208,
+        "persisted": 200,
+        "batch_count": 20,
+        "avg_batch_time_ms": 4570.54,
+        "consumed_rate": 2.25
+      },
+      "worker_1": {
+        "running": true,
+        "assigned": [
+          1
+        ],
+        "consumed": 330,
+        "persisted": 294,
+        "batch_count": 17,
+        "avg_batch_time_ms": 4733.71,
+        "consumed_rate": 3.57
+      },
+      "kafka": {
+        "0": {
+          "committed": 134034,
+          "end": 134058,
+          "lag": 24
+        },
+        "1": {
+          "committed": 201045,
+          "end": 201087,
+          "lag": 42
+        }
+      },
+      "db_counts": {
+        "telemetry_events": 97988,
+        "fuel_records": 97987,
+        "tyre_records": 97988
+      },
+      "dlq_count": 1,
+      "vehicle_states": {
+        "FF-104": {
+          "speed": 3.66,
+          "lat": 12.141773,
+          "lon": 76.226099,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:56:29.672000+00:00"
+        },
+        "FF-219": {
+          "speed": 32.43,
+          "lat": 12.674014,
+          "lon": 74.643953,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:56:28.674000+00:00"
+        },
+        "FF-302": {
+          "speed": 0.48,
+          "lat": 17.916271,
+          "lon": 77.984975,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:56:28.675000+00:00"
+        },
+        "FF-415": {
+          "speed": 3.23,
+          "lat": 18.301786,
+          "lon": 73.952076,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:56:29.676000+00:00"
+        },
+        "FF-508": {
+          "speed": 43.19,
+          "lat": 28.328908,
+          "lon": 80.015799,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:56:28.678000+00:00"
+        }
+      }
+    },
+    {
+      "interval": 7,
+      "elapsed_seconds": 366.3,
+      "timestamp": "2026-11-28T15:57:34.181324+00:00",
+      "api_status": {
+        "running": true,
+        "concurrency": 2,
+        "active_workers": 2,
+        "messages_consumed": 861,
+        "messages_ingested": 791,
+        "messages_failed": 0,
+        "last_error": "worker-0: CommitFailedError: ('Commit cannot be completed since the group has already\\n            rebalanced and assigned the partitions to another member.\\n            This means that the time between subsequent calls to poll()\\n            was longer than the configured max_poll_interval_ms, which\\n            typically implies that the poll loop is spending too much\\n            time message processing. You can address this either by\\n            increasing the rebalance timeout with max_poll_interval_ms,\\n            or by reducing the maximum size of batches returned in poll()\\n            with max_poll_records.\\n            ', 'Commit cannot be completed since the group has already rebalanced and may have assigned the partitions to another member'); worker-1: CommitFailedError: ('Commit cannot be completed since the group has already\\n            rebalanced and assigned the partitions to another member.\\n            This means that the time between subsequent calls to poll()\\n            was longer than the configured max_poll_interval_ms, which\\n            typically implies that the poll loop is spending too much\\n            time message processing. You can address this either by\\n            increasing the rebalance timeout with max_poll_interval_ms,\\n            or by reducing the maximum size of batches returned in poll()\\n            with max_poll_records.\\n            ', 'Commit cannot be completed since the group has already rebalanced and may have assigned the partitions to another member')"
+      },
+      "worker_0": {
+        "running": true,
+        "assigned": [
+          0
+        ],
+        "consumed": 336,
+        "persisted": 320,
+        "batch_count": 34,
+        "avg_batch_time_ms": 4303.82,
+        "consumed_rate": 2.2
+      },
+      "worker_1": {
+        "running": true,
+        "assigned": [
+          1
+        ],
+        "consumed": 525,
+        "persisted": 471,
+        "batch_count": 29,
+        "avg_batch_time_ms": 4648.79,
+        "consumed_rate": 3.44
+      },
+      "kafka": {
+        "0": {
+          "committed": 134154,
+          "end": 134178,
+          "lag": 24
+        },
+        "1": {
+          "committed": 201222,
+          "end": 201267,
+          "lag": 45
+        }
+      },
+      "db_counts": {
+        "telemetry_events": 98288,
+        "fuel_records": 98287,
+        "tyre_records": 98288
+      },
+      "dlq_count": 1,
+      "vehicle_states": {
+        "FF-104": {
+          "speed": 0.0,
+          "lat": 12.14215,
+          "lon": 76.226776,
+          "status": "STOPPED",
+          "ts": "2026-11-28 15:57:29.677000+00:00"
+        },
+        "FF-219": {
+          "speed": 3.4,
+          "lat": 12.673306,
+          "lon": 74.647304,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:57:28.678000+00:00"
+        },
+        "FF-302": {
+          "speed": 38.2,
+          "lat": 17.913351,
+          "lon": 77.984539,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:57:28.680000+00:00"
+        },
+        "FF-415": {
+          "speed": 14.01,
+          "lat": 18.301345,
+          "lon": 73.951882,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:57:29.681000+00:00"
+        },
+        "FF-508": {
+          "speed": 2.83,
+          "lat": 28.32914,
+          "lon": 80.016919,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:57:28.682000+00:00"
+        }
+      }
+    },
+    {
+      "interval": 8,
+      "elapsed_seconds": 427.1,
+      "timestamp": "2026-11-28T15:58:34.181069+00:00",
+      "api_status": {
+        "running": true,
+        "concurrency": 2,
+        "active_workers": 2,
+        "messages_consumed": 1177,
+        "messages_ingested": 1092,
+        "messages_failed": 0,
+        "last_error": "worker-0: CommitFailedError: ('Commit cannot be completed since the group has already\\n            rebalanced and assigned the partitions to another member.\\n            This means that the time between subsequent calls to poll()\\n            was longer than the configured max_poll_interval_ms, which\\n            typically implies that the poll loop is spending too much\\n            time message processing. You can address this either by\\n            increasing the rebalance timeout with max_poll_interval_ms,\\n            or by reducing the maximum size of batches returned in poll()\\n            with max_poll_records.\\n            ', 'Commit cannot be completed since the group has already rebalanced and may have assigned the partitions to another member'); worker-1: CommitFailedError: ('Commit cannot be completed since the group has already\\n            rebalanced and assigned the partitions to another member.\\n            This means that the time between subsequent calls to poll()\\n            was longer than the configured max_poll_interval_ms, which\\n            typically implies that the poll loop is spending too much\\n            time message processing. You can address this either by\\n            increasing the rebalance timeout with max_poll_interval_ms,\\n            or by reducing the maximum size of batches returned in poll()\\n            with max_poll_records.\\n            ', 'Commit cannot be completed since the group has already rebalanced and may have assigned the partitions to another member')"
+      },
+      "worker_0": {
+        "running": true,
+        "assigned": [
+          0
+        ],
+        "consumed": 460,
+        "persisted": 438,
+        "batch_count": 48,
+        "avg_batch_time_ms": 4124.56,
+        "consumed_rate": 2.16
+      },
+      "worker_1": {
+        "running": true,
+        "assigned": [
+          1
+        ],
+        "consumed": 717,
+        "persisted": 654,
+        "batch_count": 43,
+        "avg_batch_time_ms": 4325.02,
+        "consumed_rate": 3.37
+      },
+      "kafka": {
+        "0": {
+          "committed": 134272,
+          "end": 134298,
+          "lag": 26
+        },
+        "1": {
+          "committed": 201414,
+          "end": 201447,
+          "lag": 33
+        }
+      },
+      "db_counts": {
+        "telemetry_events": 98590,
+        "fuel_records": 98589,
+        "tyre_records": 98590
+      },
+      "dlq_count": 1,
+      "vehicle_states": {
+        "FF-104": {
+          "speed": 5.46,
+          "lat": 12.142646,
+          "lon": 76.227322,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:58:27.684000+00:00"
+        },
+        "FF-219": {
+          "speed": 8.72,
+          "lat": 12.673105,
+          "lon": 74.648054,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:58:30.685000+00:00"
+        },
+        "FF-302": {
+          "speed": 4.18,
+          "lat": 17.908304,
+          "lon": 77.983591,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:58:30.686000+00:00"
+        },
+        "FF-415": {
+          "speed": 1.49,
+          "lat": 18.300872,
+          "lon": 73.951836,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:58:27.688000+00:00"
+        },
+        "FF-508": {
+          "speed": 23.24,
+          "lat": 28.328923,
+          "lon": 80.019137,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:58:30.689000+00:00"
+        }
+      }
+    },
+    {
+      "interval": 9,
+      "elapsed_seconds": 486.0,
+      "timestamp": "2026-11-28T15:59:34.181404+00:00",
+      "api_status": {
+        "running": true,
+        "concurrency": 2,
+        "active_workers": 2,
+        "messages_consumed": 1488,
+        "messages_ingested": 1392,
+        "messages_failed": 0,
+        "last_error": "worker-0: CommitFailedError: ('Commit cannot be completed since the group has already\\n            rebalanced and assigned the partitions to another member.\\n            This means that the time between subsequent calls to poll()\\n            was longer than the configured max_poll_interval_ms, which\\n            typically implies that the poll loop is spending too much\\n            time message processing. You can address this either by\\n            increasing the rebalance timeout with max_poll_interval_ms,\\n            or by reducing the maximum size of batches returned in poll()\\n            with max_poll_records.\\n            ', 'Commit cannot be completed since the group has already rebalanced and may have assigned the partitions to another member'); worker-1: CommitFailedError: ('Commit cannot be completed since the group has already\\n            rebalanced and assigned the partitions to another member.\\n            This means that the time between subsequent calls to poll()\\n            was longer than the configured max_poll_interval_ms, which\\n            typically implies that the poll loop is spending too much\\n            time message processing. You can address this either by\\n            increasing the rebalance timeout with max_poll_interval_ms,\\n            or by reducing the maximum size of batches returned in poll()\\n            with max_poll_records.\\n            ', 'Commit cannot be completed since the group has already rebalanced and may have assigned the partitions to another member')"
+      },
+      "worker_0": {
+        "running": true,
+        "assigned": [
+          0
+        ],
+        "consumed": 588,
+        "persisted": 558,
+        "batch_count": 63,
+        "avg_batch_time_ms": 3975.92,
+        "consumed_rate": 2.16
+      },
+      "worker_1": {
+        "running": true,
+        "assigned": [
+          1
+        ],
+        "consumed": 900,
+        "persisted": 834,
+        "batch_count": 59,
+        "avg_batch_time_ms": 4177.4,
+        "consumed_rate": 3.3
+      },
+      "kafka": {
+        "0": {
+          "committed": 134400,
+          "end": 134418,
+          "lag": 18
+        },
+        "1": {
+          "committed": 201585,
+          "end": 201627,
+          "lag": 42
+        }
+      },
+      "db_counts": {
+        "telemetry_events": 98889,
+        "fuel_records": 98888,
+        "tyre_records": 98889
+      },
+      "dlq_count": 1,
+      "vehicle_states": {
+        "FF-104": {
+          "speed": 29.11,
+          "lat": 12.144537,
+          "lon": 76.228174,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:59:31.686000+00:00"
+        },
+        "FF-219": {
+          "speed": 5.62,
+          "lat": 12.673075,
+          "lon": 74.648632,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:59:27.687000+00:00"
+        },
+        "FF-302": {
+          "speed": 3.67,
+          "lat": 17.90737,
+          "lon": 77.983248,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:59:27.688000+00:00"
+        },
+        "FF-415": {
+          "speed": 13.15,
+          "lat": 18.300049,
+          "lon": 73.95184,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:59:31.690000+00:00"
+        },
+        "FF-508": {
+          "speed": 37.64,
+          "lat": 28.327133,
+          "lon": 80.023662,
+          "status": "MOVING",
+          "ts": "2026-11-28 15:59:27.691000+00:00"
+        }
+      }
+    },
+    {
+      "interval": 10,
+      "elapsed_seconds": 548.3,
+      "timestamp": "2026-11-28T16:00:34.181698+00:00",
+      "api_status": {
+        "running": true,
+        "concurrency": 2,
+        "active_workers": 2,
+        "messages_consumed": 1790,
+        "messages_ingested": 1667,
+        "messages_failed": 0,
+        "last_error": "worker-0: CommitFailedError: ('Commit cannot be completed since the group has already\\n            rebalanced and assigned the partitions to another member.\\n            This means that the time between subsequent calls to poll()\\n            was longer than the configured max_poll_interval_ms, which\\n            typically implies that the poll loop is spending too much\\n            time message processing. You can address this either by\\n            increasing the rebalance timeout with max_poll_interval_ms,\\n            or by reducing the maximum size of batches returned in poll()\\n            with max_poll_records.\\n            ', 'Commit cannot be completed since the group has already rebalanced and may have assigned the partitions to another member'); worker-1: CommitFailedError: ('Commit cannot be completed since the group has already\\n            rebalanced and assigned the partitions to another member.\\n            This means that the time between subsequent calls to poll()\\n            was longer than the configured max_poll_interval_ms, which\\n            typically implies that the poll loop is spending too much\\n            time message processing. You can address this either by\\n            increasing the rebalance timeout with max_poll_interval_ms,\\n            or by reducing the maximum size of batches returned in poll()\\n            with max_poll_records.\\n            ', 'Commit cannot be completed since the group has already rebalanced and may have assigned the partitions to another member')"
+      },
+      "worker_0": {
+        "running": true,
+        "assigned": [
+          0
+        ],
+        "consumed": 710,
+        "persisted": 668,
+        "batch_count": 76,
+        "avg_batch_time_ms": 4007.19,
+        "consumed_rate": 2.14
+      },
+      "worker_1": {
+        "running": true,
+        "assigned": [
+          1
+        ],
+        "consumed": 1080,
+        "persisted": 999,
+        "batch_count": 71,
+        "avg_batch_time_ms": 4182.8,
+        "consumed_rate": 3.25
+      },
+      "kafka": {
+        "0": {
+          "committed": 134502,
+          "end": 134540,
+          "lag": 38
+        },
+        "1": {
+          "committed": 201765,
+          "end": 201810,
+          "lag": 45
+        }
+      },
+      "db_counts": {
+        "telemetry_events": 99167,
+        "fuel_records": 99184,
+        "tyre_records": 99185
+      },
+      "dlq_count": 1,
+      "vehicle_states": {
+        "FF-104": {
+          "speed": 7.67,
+          "lat": 12.14641,
+          "lon": 76.229305,
+          "status": "MOVING",
+          "ts": "2026-11-28 16:00:26.688000+00:00"
+        },
+        "FF-219": {
+          "speed": 27.92,
+          "lat": 12.673442,
+          "lon": 74.649954,
+          "status": "MOVING",
+          "ts": "2026-11-28 16:00:29.691000+00:00"
+        },
+        "FF-302": {
+          "speed": 0.0,
+          "lat": 17.906966,
+          "lon": 77.983119,
+          "status": "STOPPED",
+          "ts": "2026-11-28 16:00:29.693000+00:00"
+        },
+        "FF-415": {
+          "speed": 0.0,
+          "lat": 18.299514,
+          "lon": 73.951917,
+          "status": "STOPPED",
+          "ts": "2026-11-28 16:00:26.692000+00:00"
+        },
+        "FF-508": {
+          "speed": 2.74,
+          "lat": 28.324954,
+          "lon": 80.026963,
+          "status": "MOVING",
+          "ts": "2026-11-28 16:00:29.695000+00:00"
+        }
+      }
+    }
+  ]
+}

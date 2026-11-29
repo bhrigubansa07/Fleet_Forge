@@ -1,0 +1,1 @@
+{"dlq_id": "fleetforge_vehicle_telemetry:0:100", "vehicle_id": null, "source": "condense-kafka", "error_reason": "UTF-8/JSON decode failed: Expecting value: line 1 column 1 (char 0)", "received_at": "2026-11-28T15:28:00.206082+00:00", "metadata": {}, "raw_payload": "b'CORRUPT'"}

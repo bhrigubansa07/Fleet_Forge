@@ -1,0 +1,615 @@
+{
+  "api_status": {
+    "configured": true,
+    "running": true,
+    "concurrency": 2,
+    "active_workers": 2,
+    "bootstrap_servers": "20.219.168.118:9093",
+    "topic": "fleetforge_vehicle_telemetry",
+    "group_id": "fleetforge_backend",
+    "messages_consumed": 71,
+    "messages_ingested": 0,
+    "messages_failed": 0,
+    "last_heartbeat": "2026-11-28T16:55:39.427962+00:00",
+    "last_error": null,
+    "batch_config": {
+      "max_batch_size": 500,
+      "timeout_ms": 1000,
+      "min_batch_threshold": 50
+    },
+    "metrics": {
+      "messages_consumed_per_sec": 30.34,
+      "messages_persisted_per_sec": 0.0,
+      "total_messages_consumed": 71,
+      "total_messages_persisted": 0,
+      "total_messages_failed": 0,
+      "partition_records_consumed": {
+        "fleetforge_vehicle_telemetry-0": 26,
+        "fleetforge_vehicle_telemetry-1": 45
+      },
+      "partition_lag": {}
+    },
+    "workers": {
+      "worker-0": {
+        "worker_id": "worker-0",
+        "running": true,
+        "assigned_partitions": [
+          0
+        ],
+        "messages_consumed": 26,
+        "messages_ingested": 0,
+        "messages_failed": 0,
+        "last_heartbeat": "2026-11-28T16:55:39.427392+00:00",
+        "last_error": null,
+        "batch_config": {
+          "max_batch_size": 500,
+          "timeout_ms": 1000,
+          "min_batch_threshold": 50
+        },
+        "metrics": {
+          "messages_consumed_per_sec": 11.11,
+          "messages_persisted_per_sec": 0.0,
+          "total_messages_consumed": 26,
+          "total_messages_persisted": 0,
+          "total_messages_failed": 0,
+          "batch_count": 0,
+          "last_batch_processing_time_ms": 0.0,
+          "last_db_commit_time_ms": 0.0,
+          "avg_batch_processing_time_ms": 0.0,
+          "end_to_end_telemetry_latency_ms": 12371.92,
+          "partition_records_consumed": {
+            "fleetforge_vehicle_telemetry-0": 26
+          },
+          "partition_lag": {}
+        }
+      },
+      "worker-1": {
+        "worker_id": "worker-1",
+        "running": true,
+        "assigned_partitions": [
+          1
+        ],
+        "messages_consumed": 45,
+        "messages_ingested": 0,
+        "messages_failed": 0,
+        "last_heartbeat": "2026-11-28T16:55:39.427962+00:00",
+        "last_error": null,
+        "batch_config": {
+          "max_batch_size": 500,
+          "timeout_ms": 1000,
+          "min_batch_threshold": 50
+        },
+        "metrics": {
+          "messages_consumed_per_sec": 19.23,
+          "messages_persisted_per_sec": 0.0,
+          "total_messages_consumed": 45,
+          "total_messages_persisted": 0,
+          "total_messages_failed": 0,
+          "batch_count": 0,
+          "last_batch_processing_time_ms": 0.0,
+          "last_db_commit_time_ms": 0.0,
+          "avg_batch_processing_time_ms": 0.0,
+          "end_to_end_telemetry_latency_ms": 14218.34,
+          "partition_records_consumed": {
+            "fleetforge_vehicle_telemetry-1": 45
+          },
+          "partition_lag": {}
+        }
+      }
+    }
+  },
+  "asset_mappings": {
+    "count": 80,
+    "unique_assets": 80,
+    "unique_vehicles": 80,
+    "is_80_unique": true,
+    "baseline_preserved": true,
+    "expansion_valid": true
+  },
+  "database": {
+    "telemetry_events": 115670,
+    "fuel_records": 115669,
+    "tyre_records": 115670,
+    "registered_vehicles_count": 80,
+    "vehicles": [
+      {
+        "id": "FF-104",
+        "reg": "CA-104-FF",
+        "status": "MOVING",
+        "last_ts": "2026-11-28T16:55:26.895000+00:00"
+      },
+      {
+        "id": "FF-219",
+        "reg": "CA-219-FF",
+        "status": "STOPPED",
+        "last_ts": "2026-11-28T16:55:24.897000+00:00"
+      },
+      {
+        "id": "FF-302",
+        "reg": "CA-302-FF",
+        "status": "MOVING",
+        "last_ts": "2026-11-28T16:55:24.899000+00:00"
+      },
+      {
+        "id": "FF-415",
+        "reg": "CA-415-FF",
+        "status": "MOVING",
+        "last_ts": "2026-11-28T16:55:26.899000+00:00"
+      },
+      {
+        "id": "FF-508",
+        "reg": "CA-508-FF",
+        "status": "MOVING",
+        "last_ts": "2026-11-28T16:55:24.901000+00:00"
+      },
+      {
+        "id": "FF-606",
+        "reg": "CA-606-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-607",
+        "reg": "CA-607-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-608",
+        "reg": "CA-608-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-609",
+        "reg": "CA-609-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-610",
+        "reg": "CA-610-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-611",
+        "reg": "CA-611-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-612",
+        "reg": "CA-612-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-613",
+        "reg": "CA-613-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-614",
+        "reg": "CA-614-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-615",
+        "reg": "CA-615-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-616",
+        "reg": "CA-616-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-617",
+        "reg": "CA-617-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-618",
+        "reg": "CA-618-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-619",
+        "reg": "CA-619-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-620",
+        "reg": "CA-620-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-621",
+        "reg": "CA-621-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-622",
+        "reg": "CA-622-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-623",
+        "reg": "CA-623-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-624",
+        "reg": "CA-624-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-625",
+        "reg": "CA-625-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-626",
+        "reg": "CA-626-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-627",
+        "reg": "CA-627-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-628",
+        "reg": "CA-628-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-629",
+        "reg": "CA-629-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-630",
+        "reg": "CA-630-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-631",
+        "reg": "CA-631-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-632",
+        "reg": "CA-632-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-633",
+        "reg": "CA-633-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-634",
+        "reg": "CA-634-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-635",
+        "reg": "CA-635-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-636",
+        "reg": "CA-636-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-637",
+        "reg": "CA-637-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-638",
+        "reg": "CA-638-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-639",
+        "reg": "CA-639-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-640",
+        "reg": "CA-640-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-641",
+        "reg": "CA-641-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-642",
+        "reg": "CA-642-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-643",
+        "reg": "CA-643-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-644",
+        "reg": "CA-644-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-645",
+        "reg": "CA-645-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-646",
+        "reg": "CA-646-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-647",
+        "reg": "CA-647-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-648",
+        "reg": "CA-648-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-649",
+        "reg": "CA-649-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-650",
+        "reg": "CA-650-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-651",
+        "reg": "CA-651-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-652",
+        "reg": "CA-652-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-653",
+        "reg": "CA-653-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-654",
+        "reg": "CA-654-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-655",
+        "reg": "CA-655-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-656",
+        "reg": "CA-656-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-657",
+        "reg": "CA-657-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-658",
+        "reg": "CA-658-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-659",
+        "reg": "CA-659-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-660",
+        "reg": "CA-660-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-661",
+        "reg": "CA-661-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-662",
+        "reg": "CA-662-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-663",
+        "reg": "CA-663-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-664",
+        "reg": "CA-664-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-665",
+        "reg": "CA-665-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-666",
+        "reg": "CA-666-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-667",
+        "reg": "CA-667-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-668",
+        "reg": "CA-668-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-669",
+        "reg": "CA-669-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-670",
+        "reg": "CA-670-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-671",
+        "reg": "CA-671-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-672",
+        "reg": "CA-672-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-673",
+        "reg": "CA-673-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-674",
+        "reg": "CA-674-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-675",
+        "reg": "CA-675-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-676",
+        "reg": "CA-676-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-677",
+        "reg": "CA-677-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-678",
+        "reg": "CA-678-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-679",
+        "reg": "CA-679-FF",
+        "status": "IDLE",
+        "last_ts": null
+      },
+      {
+        "id": "FF-680",
+        "reg": "CA-680-FF",
+        "status": "IDLE",
+        "last_ts": null
+      }
+    ]
+  },
+  "dlq_count": 1,
+  "kafka": {
+    "p0_end": 141160,
+    "p0_committed": 141142,
+    "p0_lag": 18,
+    "p1_end": 211740,
+    "p1_committed": 211668,
+    "p1_lag": 72,
+    "total_lag": 90,
+    "active_assets_sampled": [
+      "TRUCK_001",
+      "TRUCK_002",
+      "TRUCK_003",
+      "TRUCK_004",
+      "TRUCK_005"
+    ],
+    "latest_simulator_timestamp": "2026-11-28T16:55:49.902Z"
+  }
+}
