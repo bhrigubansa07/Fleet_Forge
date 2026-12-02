@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 
 interface CanvasSequenceScrollerProps {
-  progress: number;
+  progressRef?: React.MutableRefObject<number>;
+  progress?: number;
   totalFrames?: number;
   framePrefix?: string;
 }
@@ -16,7 +17,8 @@ interface CanvasSequenceScrollerProps {
  * - Automatically adapts to Retina / HiDPI screen pixel ratio.
  */
 export const CanvasSequenceScroller: React.FC<CanvasSequenceScrollerProps> = ({
-  progress,
+  progressRef,
+  progress = 0,
   totalFrames = 100,
   framePrefix = '/sequence/frame_',
 }) => {
@@ -117,24 +119,34 @@ export const CanvasSequenceScroller: React.FC<CanvasSequenceScrollerProps> = ({
     []
   );
 
-  // Sync scroll progress with canvas paint via rAF
+  // Sync scroll progress with canvas paint via 0ms-overhead rAF loop
   useEffect(() => {
-    const clampedProgress = Math.max(0, Math.min(1, progress));
-    const targetIndex = Math.min(
-      totalFrames - 1,
-      Math.floor(clampedProgress * totalFrames)
-    );
+    let mounted = true;
+    const tick = () => {
+      if (!mounted) return;
+      const raw = progressRef ? progressRef.current : progress;
+      const clampedProgress = Math.max(0, Math.min(1, raw));
+      const targetIndex = Math.min(
+        totalFrames - 1,
+        Math.floor(clampedProgress * totalFrames)
+      );
 
-    if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
+      if (targetIndex !== lastDrawnIndexRef.current || lastDrawnIndexRef.current < 0) {
+        drawFrame(targetIndex);
+      }
 
-    rafIdRef.current = requestAnimationFrame(() => {
-      drawFrame(targetIndex);
-    });
+      if (progressRef) {
+        rafIdRef.current = requestAnimationFrame(tick);
+      }
+    };
+
+    rafIdRef.current = requestAnimationFrame(tick);
 
     return () => {
+      mounted = false;
       if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
     };
-  }, [progress, totalFrames, drawFrame, isFirstFrameReady, loadedCount]);
+  }, [progress, progressRef, totalFrames, drawFrame, isFirstFrameReady, loadedCount]);
 
   // Handle window resize
   useEffect(() => {

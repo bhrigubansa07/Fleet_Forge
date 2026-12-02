@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ScrollScrubbedVideo } from './truck/ScrollScrubbedVideo';
+import { CanvasSequenceScroller } from './truck/CanvasSequenceScroller';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -56,7 +56,7 @@ export const TruckJourneySection: React.FC = () => {
           Houses the Scroll-Scrubbed Video animation with zero overlay containers.
         */}
         <div className="relative w-full max-w-[1440px] h-[84vh] min-h-[600px] max-h-[880px] rounded-3xl sm:rounded-[36px] bg-[#0A0B0E] overflow-hidden shadow-2xl shadow-black/40 border border-neutral-800">
-          <ScrollScrubbedVideo
+          <CanvasSequenceScroller
             progressRef={scrollProgressRef}
           />
         </div>
