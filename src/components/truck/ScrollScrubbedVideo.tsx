@@ -47,6 +47,21 @@ export const ScrollScrubbedVideo: React.FC<ScrollScrubbedVideoProps> = ({
 
     let mounted = true;
 
+    const seekToTarget = () => {
+      if (!mounted || !video || video.readyState < 1) return;
+      const target = targetTimeRef.current;
+      const current = video.currentTime;
+      const diff = Math.abs(target - current);
+
+      // Never overwrite currentTime while a remote byte-range seek is still decoding;
+      // queueing on `seeked` prevents decoder thrashing and lag over CDN/Vercel.
+      if (!video.seeking && diff > 0.03) {
+        try {
+          video.currentTime = target;
+        } catch (e) {}
+      }
+    };
+
     const tick = () => {
       if (!mounted || !video) return;
 
@@ -59,17 +74,7 @@ export const ScrollScrubbedVideo: React.FC<ScrollScrubbedVideoProps> = ({
         );
       }
 
-      const target = targetTimeRef.current;
-      const current = video.currentTime;
-      const diff = Math.abs(target - current);
-
-      // Fast forward, slow scroll, or reverse: directly set currentTime with zero delay
-      if (diff > 0.012) {
-        try {
-          video.currentTime = target;
-        } catch (e) {}
-      }
-
+      seekToTarget();
       rafIdRef.current = requestAnimationFrame(tick);
     };
 
@@ -83,8 +88,11 @@ export const ScrollScrubbedVideo: React.FC<ScrollScrubbedVideoProps> = ({
       } catch (e) {}
     };
 
+    const handleCanPlay = () => setIsVideoLoaded(true);
+
     video.addEventListener('loadedmetadata', handleLoadedMetadata);
-    video.addEventListener('canplay', () => setIsVideoLoaded(true));
+    video.addEventListener('canplay', handleCanPlay);
+    video.addEventListener('seeked', seekToTarget);
 
     if (video.readyState >= 1) {
       handleLoadedMetadata();
@@ -96,6 +104,8 @@ export const ScrollScrubbedVideo: React.FC<ScrollScrubbedVideoProps> = ({
       mounted = false;
       if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
       video.removeEventListener('loadedmetadata', handleLoadedMetadata);
+      video.removeEventListener('canplay', handleCanPlay);
+      video.removeEventListener('seeked', seekToTarget);
     };
   }, [progressRef]);
 
