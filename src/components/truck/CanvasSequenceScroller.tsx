@@ -54,22 +54,41 @@ export const CanvasSequenceScroller: React.FC<CanvasSequenceScrollerProps> = ({
       setLoadedCount((prev) => prev + 1);
     };
 
-    // 2. Preload remaining frames concurrently in prioritized batches
-    for (let i = 1; i < totalFrames; i++) {
-      const img = new Image();
-      img.src = getFrameUrl(i);
-      img.onload = () => {
-        if (isCancelled) return;
-        images[i] = img;
-        setLoadedCount((prev) => prev + 1);
-      };
-      img.onerror = () => {
-        console.warn(`Failed to preload frame ${i}`);
-      };
-    }
+    // 2. Preload remaining frames in throttled batches after initial hero paint
+    // so we don't saturate CDN bandwidth during initial page load.
+    let nextIdx = 1;
+    let batchTimer: ReturnType<typeof setTimeout> | null = null;
+    const loadNextBatch = () => {
+      if (isCancelled || nextIdx >= totalFrames) return;
+      const end = Math.min(totalFrames, nextIdx + 8);
+      let pending = end - nextIdx;
+      for (let i = nextIdx; i < end; i++) {
+        const img = new Image();
+        img.decoding = 'async';
+        const done = () => {
+          pending -= 1;
+          if (pending <= 0 && !isCancelled) {
+            batchTimer = setTimeout(loadNextBatch, 20);
+          }
+        };
+        img.onload = () => {
+          if (isCancelled) return;
+          images[i] = img;
+          setLoadedCount((prev) => prev + 1);
+          done();
+        };
+        img.onerror = done;
+        img.src = getFrameUrl(i);
+      }
+      nextIdx = end;
+    };
+
+    const startTimer = setTimeout(loadNextBatch, 500);
 
     return () => {
       isCancelled = true;
+      clearTimeout(startTimer);
+      if (batchTimer) clearTimeout(batchTimer);
     };
   }, [totalFrames, getFrameUrl]);
 

@@ -1,19 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { ParticleWave } from './components/ParticleWave';
-import { TruckJourneySection } from './components/TruckJourneySection';
-import { IntelligenceEngineSection } from './components/IntelligenceEngineSection';
-import { CapabilitiesSection } from './components/CapabilitiesSection';
-import { InsideFleetForgeSection } from './components/InsideFleetForgeSection';
-import { SolutionsSection } from './components/SolutionsSection';
-import { FinalCTASection } from './components/FinalCTASection';
-import { Footer } from './components/Footer';
-import { InteractiveDemoModal } from './components/InteractiveDemoModal';
-import { DashboardPage } from './components/DashboardPage';
+
+const ParticleWave = lazy(() => import('./components/ParticleWave').then((m) => ({ default: m.ParticleWave })));
+const TruckJourneySection = lazy(() => import('./components/TruckJourneySection').then((m) => ({ default: m.TruckJourneySection })));
+const IntelligenceEngineSection = lazy(() => import('./components/IntelligenceEngineSection').then((m) => ({ default: m.IntelligenceEngineSection })));
+const CapabilitiesSection = lazy(() => import('./components/CapabilitiesSection').then((m) => ({ default: m.CapabilitiesSection })));
+const InsideFleetForgeSection = lazy(() => import('./components/InsideFleetForgeSection').then((m) => ({ default: m.InsideFleetForgeSection })));
+const SolutionsSection = lazy(() => import('./components/SolutionsSection').then((m) => ({ default: m.SolutionsSection })));
+const FinalCTASection = lazy(() => import('./components/FinalCTASection').then((m) => ({ default: m.FinalCTASection })));
+const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: m.Footer })));
+const InteractiveDemoModal = lazy(() => import('./components/InteractiveDemoModal').then((m) => ({ default: m.InteractiveDemoModal })));
+const DashboardPage = lazy(() => import('./components/DashboardPage').then((m) => ({ default: m.DashboardPage })));
 
 export const App: React.FC = () => {
   // Default to Marketing Landing Page first; #dashboard or Enter FleetForge opens Dashboard
@@ -80,12 +81,20 @@ export const App: React.FC = () => {
         /* ================================================================
            DASHBOARD VIEW (Crystal Clear 1:1 Reference Match)
            ================================================================ */
-        <DashboardPage
-          onBackToLanding={() => {
-            setCurrentView('landing');
-            window.location.hash = 'landing';
-          }}
-        />
+        <Suspense
+          fallback={
+            <div className="min-h-screen bg-white flex items-center justify-center text-xs font-mono text-neutral-400">
+              Loading FleetForge Operations...
+            </div>
+          }
+        >
+          <DashboardPage
+            onBackToLanding={() => {
+              setCurrentView('landing');
+              window.location.hash = 'landing';
+            }}
+          />
+        </Suspense>
       ) : (
         /* ================================================================
            MARKETING LANDING VIEW
@@ -101,45 +110,49 @@ export const App: React.FC = () => {
               onOpenDemo={enterDashboard}
             />
 
-            {/* 2. CINEMATIC 3D TRUCK JOURNEY */}
-            <TruckJourneySection />
+            <Suspense fallback={null}>
+              {/* 2. CINEMATIC 3D TRUCK JOURNEY */}
+              <TruckJourneySection />
 
-            {/* 4. THE INTELLIGENCE ENGINE (Deep Black #111111) */}
-            <IntelligenceEngineSection />
+              {/* 4. THE INTELLIGENCE ENGINE (Deep Black #111111) */}
+              <IntelligenceEngineSection />
 
-            {/* 5. BLUE PARTICLE TRANSITION */}
-            <section aria-label="Particle Transition into Soft Grey" className="relative w-full">
-              <ParticleWave 
-                type="black-to-grey"
-                height="340px"
-                particleCount={850}
+              {/* 5. BLUE PARTICLE TRANSITION */}
+              <section aria-label="Particle Transition into Soft Grey" className="relative w-full">
+                <ParticleWave 
+                  type="black-to-grey"
+                  height="340px"
+                  particleCount={850}
+                />
+              </section>
+
+              {/* 6. PLATFORM CAPABILITIES */}
+              <CapabilitiesSection />
+
+              {/* 7. INSIDE FLEETFORGE */}
+              <InsideFleetForgeSection />
+
+              {/* 8. SOLUTIONS */}
+              <SolutionsSection />
+
+              {/* 9. FINAL CTA */}
+              <FinalCTASection 
+                onOpenDemo={enterDashboard}
+                onExplore={scrollToCapabilities}
               />
-            </section>
-
-            {/* 6. PLATFORM CAPABILITIES */}
-            <CapabilitiesSection />
-
-            {/* 7. INSIDE FLEETFORGE */}
-            <InsideFleetForgeSection />
-
-            {/* 8. SOLUTIONS */}
-            <SolutionsSection />
-
-            {/* 9. FINAL CTA */}
-            <FinalCTASection 
-              onOpenDemo={() => setCurrentView('dashboard')}
-              onExplore={scrollToCapabilities}
-            />
+            </Suspense>
           </main>
 
-          {/* 10. MINIMAL EDITORIAL FOOTER */}
-          <Footer onOpenDemo={() => setCurrentView('dashboard')} />
+          <Suspense fallback={null}>
+            {/* 10. MINIMAL EDITORIAL FOOTER */}
+            <Footer onOpenDemo={enterDashboard} />
 
-          {/* Interactive Demo Command Center Modal */}
-          <InteractiveDemoModal 
-            isOpen={isDemoModalOpen}
-            onClose={() => setIsDemoModalOpen(false)}
-          />
+            {/* Interactive Demo Command Center Modal */}
+            <InteractiveDemoModal 
+              isOpen={isDemoModalOpen}
+              onClose={() => setIsDemoModalOpen(false)}
+            />
+          </Suspense>
         </>
       )}
     </div>
