@@ -54,10 +54,11 @@ export const CanvasSequenceScroller: React.FC<CanvasSequenceScrollerProps> = ({
       setLoadedCount((prev) => prev + 1);
     };
 
-    // 2. Preload remaining frames in throttled batches after initial hero paint
-    // so we don't saturate CDN bandwidth during initial page load.
+    // 2. Preload remaining frames only when approaching viewport (or after 2.5s idle)
+    // so initial Vercel load never contends with 11 MB of sequence images.
     let nextIdx = 1;
     let batchTimer: ReturnType<typeof setTimeout> | null = null;
+    let started = false;
     const loadNextBatch = () => {
       if (isCancelled || nextIdx >= totalFrames) return;
       const end = Math.min(totalFrames, nextIdx + 8);
@@ -83,10 +84,31 @@ export const CanvasSequenceScroller: React.FC<CanvasSequenceScrollerProps> = ({
       nextIdx = end;
     };
 
-    const startTimer = setTimeout(loadNextBatch, 500);
+    const startPreload = () => {
+      if (started || isCancelled) return;
+      started = true;
+      loadNextBatch();
+    };
+
+    let observer: IntersectionObserver | null = null;
+    if (canvasRef.current && typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            startPreload();
+            observer?.disconnect();
+          }
+        },
+        { rootMargin: '1200px 0px' }
+      );
+      observer.observe(canvasRef.current);
+    }
+
+    const startTimer = setTimeout(startPreload, 2500);
 
     return () => {
       isCancelled = true;
+      observer?.disconnect();
       clearTimeout(startTimer);
       if (batchTimer) clearTimeout(batchTimer);
     };

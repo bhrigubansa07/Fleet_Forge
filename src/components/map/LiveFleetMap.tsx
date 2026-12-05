@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 import { Sparkles, Check, Layers, Maximize2, Navigation, AlertTriangle, Clock, MapPin } from 'lucide-react';
 import { EASE_PREMIUM } from '../../utils/motionVariants';
 import {

@@ -1,8 +1,12 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState, useEffect, Suspense, lazy } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, ChevronDown } from 'lucide-react';
-import { Medusae } from 'antigravity-particle';
+
 import 'antigravity-particle/medusae.css';
+
+const LazyMedusae = lazy(() =>
+  import('antigravity-particle').then((m) => ({ default: m.Medusae }))
+);
 
 interface HeroSectionProps {
   onExplore: () => void;
@@ -10,6 +14,19 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onExplore, onOpenDemo }) => {
+  const [showParticles, setShowParticles] = useState(false);
+
+  useEffect(() => {
+    // Defer WebGL Three.js particle swarm until after initial Hero paint
+    const w = window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(() => setShowParticles(true), { timeout: 350 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const timer = setTimeout(() => setShowParticles(true), 200);
+    return () => clearTimeout(timer);
+  }, []);
+
   // Medusae WebGL Jellyfish Swarm configuration matching FleetForge's brand & white theme
   const medusaeConfig = useMemo(() => ({
     background: {
@@ -49,9 +66,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExplore, onOpenDemo 
 
   return (
     <section className="relative min-h-screen bg-white text-fleet-black flex flex-col justify-between pt-32 pb-16 px-6 sm:px-8 overflow-hidden">
-      {/* Google Antigravity WebGL Medusae Particle Swarm */}
+      {/* Google Antigravity WebGL Medusae Particle Swarm (lazy-loaded after first paint) */}
       <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
-        <Medusae config={medusaeConfig} className="w-full h-full" />
+        {showParticles && (
+          <Suspense fallback={null}>
+            <LazyMedusae config={medusaeConfig} className="w-full h-full" />
+          </Suspense>
+        )}
       </div>
 
       {/* Center Content: Headline & Storytelling */}

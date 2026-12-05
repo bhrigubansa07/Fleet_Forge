@@ -22,6 +22,23 @@ export const App: React.FC = () => {
     typeof window !== 'undefined' && window.location.hash === '#dashboard' ? 'dashboard' : 'landing'
   );
   const [isDemoModalOpen, setIsDemoModalOpen] = useState<boolean>(false);
+  const [mountBelowFold, setMountBelowFold] = useState<boolean>(false);
+
+  // Defer below-the-fold sections until after Hero first paint (or immediate scroll)
+  useEffect(() => {
+    if (currentView !== 'landing' || mountBelowFold) return;
+    const enable = () => setMountBelowFold(true);
+    const timer = setTimeout(enable, 150);
+    window.addEventListener('scroll', enable, { once: true, passive: true });
+    window.addEventListener('wheel', enable, { once: true, passive: true });
+    window.addEventListener('touchstart', enable, { once: true, passive: true });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('scroll', enable);
+      window.removeEventListener('wheel', enable);
+      window.removeEventListener('touchstart', enable);
+    };
+  }, [currentView, mountBelowFold]);
 
   // Sync hash routing if user enters #landing or #dashboard
   useEffect(() => {
@@ -110,49 +127,53 @@ export const App: React.FC = () => {
               onOpenDemo={enterDashboard}
             />
 
-            <Suspense fallback={null}>
-              {/* 2. CINEMATIC 3D TRUCK JOURNEY */}
-              <TruckJourneySection />
+            {mountBelowFold && (
+              <Suspense fallback={null}>
+                {/* 2. CINEMATIC 3D TRUCK JOURNEY */}
+                <TruckJourneySection />
 
-              {/* 4. THE INTELLIGENCE ENGINE (Deep Black #111111) */}
-              <IntelligenceEngineSection />
+                {/* 4. THE INTELLIGENCE ENGINE (Deep Black #111111) */}
+                <IntelligenceEngineSection />
 
-              {/* 5. BLUE PARTICLE TRANSITION */}
-              <section aria-label="Particle Transition into Soft Grey" className="relative w-full">
-                <ParticleWave 
-                  type="black-to-grey"
-                  height="340px"
-                  particleCount={850}
+                {/* 5. BLUE PARTICLE TRANSITION */}
+                <section aria-label="Particle Transition into Soft Grey" className="relative w-full">
+                  <ParticleWave 
+                    type="black-to-grey"
+                    height="340px"
+                    particleCount={850}
+                  />
+                </section>
+
+                {/* 6. PLATFORM CAPABILITIES */}
+                <CapabilitiesSection />
+
+                {/* 7. INSIDE FLEETFORGE */}
+                <InsideFleetForgeSection />
+
+                {/* 8. SOLUTIONS */}
+                <SolutionsSection />
+
+                {/* 9. FINAL CTA */}
+                <FinalCTASection 
+                  onOpenDemo={enterDashboard}
+                  onExplore={scrollToCapabilities}
                 />
-              </section>
-
-              {/* 6. PLATFORM CAPABILITIES */}
-              <CapabilitiesSection />
-
-              {/* 7. INSIDE FLEETFORGE */}
-              <InsideFleetForgeSection />
-
-              {/* 8. SOLUTIONS */}
-              <SolutionsSection />
-
-              {/* 9. FINAL CTA */}
-              <FinalCTASection 
-                onOpenDemo={enterDashboard}
-                onExplore={scrollToCapabilities}
-              />
-            </Suspense>
+              </Suspense>
+            )}
           </main>
 
-          <Suspense fallback={null}>
-            {/* 10. MINIMAL EDITORIAL FOOTER */}
-            <Footer onOpenDemo={enterDashboard} />
+          {mountBelowFold && (
+            <Suspense fallback={null}>
+              {/* 10. MINIMAL EDITORIAL FOOTER */}
+              <Footer onOpenDemo={enterDashboard} />
 
-            {/* Interactive Demo Command Center Modal */}
-            <InteractiveDemoModal 
-              isOpen={isDemoModalOpen}
-              onClose={() => setIsDemoModalOpen(false)}
-            />
-          </Suspense>
+              {/* Interactive Demo Command Center Modal */}
+              <InteractiveDemoModal 
+                isOpen={isDemoModalOpen}
+                onClose={() => setIsDemoModalOpen(false)}
+              />
+            </Suspense>
+          )}
         </>
       )}
     </div>

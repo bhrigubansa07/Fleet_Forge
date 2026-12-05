@@ -10,7 +10,6 @@ export default defineConfig({
         manualChunks: {
           'vendor-react': ['react', 'react-dom'],
           'vendor-motion': ['framer-motion', 'gsap', 'lenis'],
-          'vendor-three': ['three', '@react-three/fiber', '@react-three/drei'],
           'vendor-map': ['leaflet'],
         },
       },
